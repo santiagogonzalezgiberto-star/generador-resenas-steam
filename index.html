@@ -136,12 +136,12 @@ input[type=checkbox]{width:auto; accent-color:var(--acc); padding:0}
 .btn.ghost{background:transparent; box-shadow:none}
 .btn.ghost:hover{box-shadow:none}
 
-.srow{display:flex; gap:8px; align-items:center; margin-bottom:7px}
-.srow .s-e{flex:0 0 42px; text-align:center; padding:8px 2px; font-size:15px}
-.srow .s-n{flex:1 1 90px}
-.srow input[type=range]{flex:1 1 110px}
+.srow{display:flex; gap:6px; align-items:center; margin-bottom:7px}
+.srow .s-e{flex:0 0 34px; text-align:center; padding:8px 0; font-size:15px}
+.srow .s-n{flex:1.5 1 90px; padding-left:8px; padding-right:6px}
+.srow input[type=range]{flex:1 1 92px}
 .s-v{
-  flex:0 0 38px; text-align:center; font-weight:800; font-size:13px;
+  flex:0 0 40px; text-align:center; font-weight:800; font-size:12.5px;
   font-variant-numeric:tabular-nums; color:#fff;
   background:rgba(255,255,255,.05); border-radius:6px; padding:4px 0;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
@@ -151,11 +151,26 @@ input[type=checkbox]{width:auto; accent-color:var(--acc); padding:0}
 .s-x .ic,.l-x .ic{width:15px; height:15px}
 .s-t{
   flex:0 0 auto; cursor:pointer; font-size:9.5px; font-weight:800; letter-spacing:.05em; text-transform:uppercase;
-  padding:4px 8px; border-radius:6px; transition:.15s; white-space:nowrap;
+  padding:4px 6px; border-radius:6px; transition:.15s; white-space:nowrap;
   background:rgba(102,192,244,.12); border:1px solid rgba(102,192,244,.28); color:var(--acc);
 }
 .s-t:hover{filter:brightness(1.2)}
 .s-t.info{background:rgba(240,193,66,.12); border-color:rgba(240,193,66,.35); color:#f0c142}
+/* peso de la categoría en el promedio */
+.s-w{
+  flex:0 0 auto; cursor:pointer; font-size:10px; font-weight:800; font-variant-numeric:tabular-nums;
+  min-width:30px; text-align:center; padding:4px 4px; border-radius:6px; transition:.15s; white-space:nowrap;
+  background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); color:var(--tx2);
+}
+.s-w:hover{color:#fff; border-color:var(--acc)}
+.s-w.hi{color:#a6e05a; border-color:rgba(166,224,90,.4); background:rgba(166,224,90,.1)}
+.s-w.lo{color:#f0c142; border-color:rgba(240,193,66,.4); background:rgba(240,193,66,.1)}
+/* tipo de juego (set de categorías con pesos) */
+.preset-row{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:11px; padding-bottom:11px; border-bottom:1px solid rgba(255,255,255,.06)}
+.preset-row .sm-select{margin-left:0}
+.preset-row select{font-size:12.5px; padding:6px 28px 6px 9px}
+.preset-desc{font-size:11.5px; color:var(--tx2); flex:1 1 180px; line-height:1.4}
+.hours-lbl{max-width:180px}
 .srow .s-txt{flex:2 1 120px}
 .row-btns{display:flex; gap:8px; align-items:center; margin-top:6px; flex-wrap:wrap}
 .sm-select{margin-left:auto; display:flex; align-items:center; gap:6px; font-size:12px; color:var(--tx2); margin-bottom:0}
@@ -174,6 +189,88 @@ input[type=checkbox]{width:auto; accent-color:var(--acc); padding:0}
 .final-chip .stars{color:#f1c40f; margin-left:7px; letter-spacing:1px; font-size:12px}
 .final-chip.pop{animation:pop .38s cubic-bezier(.2,1.4,.4,1)}
 @keyframes pop{0%{transform:scale(1)} 40%{transform:scale(1.14)} 100%{transform:scale(1)}}
+
+/* medidor circular de la nota final */
+.gauge{width:26px; height:26px; margin-right:5px; transform:rotate(-90deg); flex:0 0 26px}
+.gauge circle{fill:none; stroke-width:4; stroke-linecap:round}
+.gauge .g-bg{stroke:rgba(255,255,255,.11)}
+.gauge .g-fg{stroke:var(--acc); transition:stroke-dashoffset .45s cubic-bezier(.2,.7,.3,1), stroke .3s}
+
+.meter-prev{
+  font-family:Consolas,monospace; font-size:12px; color:#9fd6ff; letter-spacing:.5px;
+  background:rgba(102,192,244,.1); border:1px solid rgba(102,192,244,.22);
+  padding:3px 8px; border-radius:6px; white-space:nowrap;
+}
+.hint.nomt{margin-top:0; margin-bottom:11px}
+section > .card:nth-child(5){animation-delay:.28s}
+section > .card:nth-child(6){animation-delay:.34s}
+
+/* filas de puntaje un poco más vivas */
+.srow{padding:2px 2px; border-radius:8px; transition:background .15s, box-shadow .12s}
+.srow:hover{background:rgba(255,255,255,.035)}
+
+/* manija de arrastre y estados de drag & drop */
+.grip{flex:0 0 auto; width:14px; height:22px; color:#4e5d6d; cursor:grab; display:grid; place-items:center; opacity:.75; transition:color .15s, opacity .15s; touch-action:none}
+.grip:hover{color:var(--acc); opacity:1}
+.grip:active{cursor:grabbing}
+.grip .ic{width:14px; height:14px; fill:currentColor; stroke:none}
+.srow.dragging,.secrow.dragging{opacity:.35}
+.srow.over-top{box-shadow:inset 0 2px 0 var(--acc), 0 -1px 0 var(--acc)}
+.srow.over-bot{box-shadow:inset 0 -2px 0 var(--acc), 0 1px 0 var(--acc)}
+.secrow.over-top{box-shadow:inset 0 3px 0 var(--acc)}
+.secrow.over-bot{box-shadow:inset 0 -3px 0 var(--acc)}
+
+/* tooltip de ayuda por categoría */
+.tip{
+  position:relative; flex:0 0 auto; width:16px; height:16px; border-radius:50%;
+  display:grid; place-items:center; font-size:10px; font-weight:800; font-style:italic; font-family:Georgia,serif;
+  color:var(--tx2); background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14);
+  cursor:help; transition:color .15s, background .15s, border-color .15s; user-select:none;
+}
+.tip[hidden]{display:none}
+.tip:hover{color:#fff; background:rgba(102,192,244,.22); border-color:var(--acc)}
+.tip::after{
+  content:attr(data-tip); position:absolute; left:-10px; bottom:calc(100% + 9px);
+  background:#0d141c; color:var(--tx); border:1px solid rgba(102,192,244,.4); border-radius:9px;
+  padding:9px 11px; font:400 11.5px/1.45 "Segoe UI",system-ui,sans-serif; font-style:normal;
+  width:max-content; max-width:280px; white-space:normal; text-align:left;
+  box-shadow:0 10px 28px rgba(0,0,0,.55); opacity:0; pointer-events:none;
+  transform:translateY(4px); transition:opacity .15s, transform .15s; z-index:40;
+}
+.tip::before{
+  content:""; position:absolute; left:2px; bottom:calc(100% + 4px);
+  border:5px solid transparent; border-top-color:rgba(102,192,244,.4);
+  opacity:0; transition:opacity .15s; pointer-events:none; z-index:41;
+}
+.tip:hover::after,.tip:hover::before{opacity:1; transform:none}
+
+/* secciones de texto libre */
+.secrow{
+  border:1px solid rgba(255,255,255,.08); border-radius:10px;
+  padding:9px; margin-bottom:9px; background:rgba(0,0,0,.16);
+  transition:border-color .15s;
+}
+.secrow:hover{border-color:rgba(102,192,244,.3)}
+.sec-head{display:flex; gap:7px; align-items:center; margin-bottom:7px}
+.sec-head .sec-e{flex:0 0 42px; text-align:center; padding:7px 2px; font-size:15px}
+.sec-head .sec-t{flex:1; font-weight:600}
+.secrow .sec-b{width:100%; resize:vertical}
+
+/* panel plegable de textos personalizables */
+.det{padding:0; overflow:hidden}
+.det > summary{list-style:none; cursor:pointer; padding:14px 16px; margin:0; user-select:none}
+.det > summary::-webkit-details-marker{display:none}
+.det-sum{margin-bottom:0}
+.det[open] > summary{border-bottom:1px solid var(--line)}
+.det > summary .chev{margin-left:auto; transition:transform .2s; color:var(--tx2)}
+.det[open] > summary .chev{transform:rotate(180deg)}
+.det > *:not(summary){margin-left:16px; margin-right:16px}
+.det > *:last-child{margin-bottom:14px}
+.det > .hint.nomt{margin-top:12px}
+.lbl-row{display:flex; align-items:center; gap:10px; margin-bottom:7px}
+.lbl-row > span{flex:0 0 44%; font-size:12px; color:var(--tx2)}
+.lbl-row > input{flex:1; margin-top:0; font-size:12.5px; padding:6px 9px}
+@media(max-width:560px){ .lbl-row{flex-direction:column; align-items:stretch; gap:3px} .lbl-row > span{flex:none} }
 
 .duo{display:grid; grid-template-columns:1fr 1fr; gap:14px}
 @media(max-width:560px){ .duo{grid-template-columns:1fr} }
@@ -304,20 +401,14 @@ dialog::backdrop{background:rgba(5,10,15,.7); backdrop-filter:blur(3px)}
   <!-- ============ COLUMNA EDITOR ============ -->
   <section>
     <div class="card">
-      <div class="card-t"><span class="badge"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11.5" r="1"/><circle cx="18" cy="14" r="1"/></svg></span><span data-i18n="t_game">El juego</span></div>
-      <div class="grid2">
-        <label><span data-i18n="l_name">Nombre</span>
-          <input id="f_game" data-i18n-ph="ph_name" placeholder="Balatro">
-        </label>
-        <label><span data-i18n="l_hours">Horas jugadas</span>
-          <input id="f_hours" data-i18n-ph="ph_hours" placeholder="32,5">
-        </label>
-      </div>
-    </div>
-
-    <div class="card">
       <div class="card-t"><span class="badge"><svg class="ic" viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="8" rx="1"/><rect x="12" y="5" width="3" height="13" rx="1"/><rect x="17" y="13" width="3" height="5" rx="1"/></svg></span><span data-i18n="t_scores">Puntajes</span>
-        <span class="final-chip" id="finalChip"><b id="finalScore">80</b>/100<span class="stars" id="finalStars">★★★★☆</span></span>
+        <span class="final-chip" id="finalChip"><svg class="gauge" viewBox="0 0 36 36"><circle class="g-bg" cx="18" cy="18" r="15.5"/><circle class="g-fg" id="gaugeArc" cx="18" cy="18" r="15.5"/></svg><b id="finalScore">80</b>/100<span class="stars" id="finalStars">★★★★☆</span></span>
+      </div>
+      <div class="preset-row">
+        <label class="sm-select"><span data-i18n="l_preset">Tipo de juego</span>
+          <select id="f_preset"><option value="">Personalizado</option></select>
+        </label>
+        <span class="preset-desc" id="presetDesc"></span>
       </div>
       <div id="scoreRows"></div>
       <div class="row-btns">
@@ -339,10 +430,8 @@ dialog::backdrop{background:rgba(5,10,15,.7); backdrop-filter:blur(3px)}
         <label class="sm-select"><span data-i18n="l_style">Estilo</span>
           <select id="f_meter">
             <option value="bars">Barras ▰▰▱</option>
-            <option value="stars">Estrellas ★★☆</option>
-            <option value="dots">Puntos ●●○</option>
-            <option value="none">Sólo números</option>
           </select>
+          <span class="meter-prev" id="meterPrev"></span>
         </label>
       </div>
       <label class="ovr">
@@ -382,6 +471,9 @@ dialog::backdrop{background:rgba(5,10,15,.7); backdrop-filter:blur(3px)}
       <label><span data-i18n="l_like">Se lo recomendás a fans de… (opcional)</span>
         <input id="f_like" data-i18n-ph="ph_like" placeholder="Vampire Survivors">
       </label>
+      <label class="hours-lbl"><span data-i18n="l_hours">Horas jugadas</span>
+        <input id="f_hours" data-i18n-ph="ph_hours" placeholder="32,5">
+      </label>
       <label><span data-i18n="l_reco">¿Lo recomendás?</span>
         <select id="f_reco">
           <option value="yes">Sí, sin vueltas</option>
@@ -394,6 +486,22 @@ dialog::backdrop{background:rgba(5,10,15,.7); backdrop-filter:blur(3px)}
         <input id="f_recoCustom" data-i18n-ph="ph_recocustom" placeholder="Sí, pero solo si te gustan los deckbuilders.">
       </label>
     </div>
+
+    <div class="card">
+      <div class="card-t"><span class="badge"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h7"/><path d="M18 14v7M14.5 17.5h7"/></svg></span><span data-i18n="t_sections">Secciones extra</span></div>
+      <div class="hint nomt" data-i18n="sections_hint">Bloques de texto libre para contar más: la historia, el rendimiento, para quién es…</div>
+      <div id="secRows"></div>
+      <div class="row-btns">
+        <select id="addSecSel"><option value="">＋ Añadir sección…</option></select>
+      </div>
+    </div>
+
+    <details class="card det">
+      <summary class="card-t det-sum"><span class="badge"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg></span><span data-i18n="t_labels">Textos de la reseña</span><svg class="ic chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="hint nomt" data-i18n="labels_hint">Cambiá cómo se llama cada sección. Si lo dejás vacío usa el texto por defecto.</div>
+      <div id="labelRows"></div>
+      <button class="btn sm ghost" id="btnResetLabels" data-i18n="labels_reset">Restaurar textos</button>
+    </details>
   </section>
 
   <!-- ============ COLUMNA RESULTADO ============ -->
@@ -484,7 +592,7 @@ const I18N = {
     hint_modes:'<b style="color:#8fd3ff">NOTA</b> suma al promedio · <b style="color:#f0c142">INFO</b> es solo un dato con texto libre. Tocá la etiqueta de cada fila para cambiarla.',
     t_best:"Lo mejor", t_worst:"Lo peor", b_add:"Añadir", ph_pro:"Algo que te encantó", ph_con:"Algo que te molestó",
     t_words:"Tus palabras", l_tagline:"Frase que resume el juego", ph_tagline:"Entré a probarlo diez minutos y salí tres horas después.",
-    idea_title:"Tirame una idea", l_verdict:"Veredicto", ph_verdict:"Qué te dejó el juego, para quién es, qué lo hace especial…",
+    idea_title:"Tirame una idea", l_verdict:"Tu opinión", ph_verdict:"Qué te dejó el juego, para quién es, qué lo hace especial…",
     l_tip:"Consejo (opcional)", ph_tip:"Jugalo en velocidad x4 para dopamina máxima.",
     l_like:"Se lo recomendás a fans de… (opcional)", ph_like:"Vampire Survivors",
     l_reco:"¿Lo recomendás?", reco_yes:"Sí, sin vueltas", reco_sale:"Solo en oferta", reco_no:"No", reco_custom:"Lo escribo yo",
@@ -508,14 +616,100 @@ const I18N = {
     cat_replay:"Rejugabilidad", cat_price:"Precio", cat_difficulty:"Dificultad", cat_duration:"Duración",
     cat_progression:"Progresión", cat_stability:"Estabilidad", cat_controls:"Controles", cat_multiplayer:"Multijugador",
     cat_originality:"Originalidad", cat_exploration:"Exploración",
-    tpl_best:"Lo mejor", tpl_worst:"Lo peor", tpl_breakdown:"Desglose", tpl_verdict:"Veredicto", tpl_tip:"Consejo", tpl_hours:"h jugadas",
+    cat_combat:"Combate", cat_balance:"Balance", cat_ai:"IA enemiga", cat_variety:"Variedad",
+    cat_pacing:"Ritmo", cat_boss:"Jefes", cat_physics:"Física",
+    cat_soundtrack:"Banda sonora", cat_voices:"Doblaje", cat_animations:"Animaciones", cat_atmosphere:"Atmósfera",
+    cat_characters:"Personajes", cat_writing:"Guion", cat_worldbuilding:"Mundo", cat_level_design:"Diseño de niveles",
+    cat_endgame:"Endgame", cat_coop:"Cooperativo", cat_community:"Comunidad", cat_mods:"Mods",
+    cat_ui:"Interfaz y menús", cat_accessibility:"Accesibilidad", cat_tutorial:"Tutorial",
+    cat_loading:"Tiempos de carga", cat_updates:"Soporte post-lanzamiento", cat_monetization:"Monetización",
+    cat_size:"Peso en disco", cat_requirements:"Requisitos", cat_audience:"Público", cat_platform:"Plataforma",
+    grip_title:"Arrastrá para reordenar",
+    l_preset:"Tipo de juego", preset_custom:"Personalizado", preset_weighs:"Pesa más:", preset_less:"Pesa menos:", preset_even:"Todas las categorías pesan igual.",
+    preset_applied:"Set «{x}» aplicado.", w_title:"Peso en el promedio. Tocá para cambiar: ×1 → ×1.5 → ×2 → ×3 → ×0.5",
+    save_name_prompt:"Nombre para identificar esta reseña en el historial (podés dejarlo vacío):",
+    hist_untitled:"Reseña del {d}",
+    preset_balanced:"Equilibrado (todo pesa igual)", preset_roguelike:"Roguelike / Roguelite", preset_rpg_story:"RPG narrativo",
+    preset_shooter_comp:"Shooter competitivo", preset_soulslike:"Souls-like", preset_metroidvania:"Metroidvania",
+    preset_platformer:"Plataformas", preset_puzzle:"Puzzle", preset_horror:"Terror", preset_open_world:"Mundo abierto",
+    preset_strategy:"Estrategia", preset_sim:"Simulación / gestión", preset_sandbox:"Sandbox / survival",
+    preset_rhythm:"Ritmo / música", preset_sports_racing:"Deportes / carreras", preset_deckbuilder:"Deckbuilder / cartas",
+    preset_visual_novel:"Visual novel / aventura narrativa", preset_party:"Party / cooperativo", preset_indie:"Indie experimental",
+    catdesc_gameplay:"Cómo se siente jugar en general: el loop, las mecánicas, la diversión minuto a minuto. Es la nota global de la experiencia.",
+    catdesc_graphics:"Lo técnico: resolución, texturas, iluminación, pulido visual. Qué tan lindo se ve en términos de potencia.",
+    catdesc_art:"El estilo y la visión estética, más allá de la potencia gráfica. Balatro: gráficos 6, dirección de arte 10.",
+    catdesc_sound:"El audio en conjunto: efectos, ambiente, mezcla y la música como parte del todo.",
+    catdesc_story:"La trama: qué pasa, si engancha y si cierra bien.",
+    catdesc_content:"Cuánto hay para hacer: modos, ítems, zonas, actividades. Es cantidad.",
+    catdesc_immersion:"Qué tanto te absorbe y te hace olvidar que estás jugando. Menús pesados o cargas constantes la rompen.",
+    catdesc_performance:"FPS, fluidez y optimización.",
+    catdesc_replay:"Si dan ganas de volver a jugarlo después de terminarlo.",
+    catdesc_price:"Si el precio base vale lo que ofrece.",
+    catdesc_difficulty:"Qué tan difícil es, como dato, no como nota. Para lo justo o injusto usá Balance.",
+    catdesc_duration:"Cuánto tarda en terminarse, como dato.",
+    catdesc_progression:"Qué tan satisfactorio es avanzar: desbloqueos, niveles, que el grind se sienta recompensado y no obligatorio.",
+    catdesc_stability:"Crashes, bugs y glitches. Alto = no se rompe nunca.",
+    catdesc_controls:"Cómo responde el mando o teclado: precisión, mapeo, que haga lo que querés.",
+    catdesc_multiplayer:"La calidad del online y los modos multijugador en general.",
+    catdesc_originality:"Qué tan fresco o novedoso es.",
+    catdesc_exploration:"El placer de descubrir: secretos, rincones, recompensa por curiosear.",
+    catdesc_combat:"Solo el sistema de pelea: golpes, esquives, armas, feedback. Si el combate es el 90% del juego, quizás no hace falta puntuarlo aparte del Gameplay.",
+    catdesc_balance:"Si es justo y está bien calibrado: sin daño absurdo, armas rotas ni clases desparejas. Sekiro es difícil (dato) y balanceado (nota alta).",
+    catdesc_ai:"Cómo se comportan los enemigos comunes: ¿son tontos o te flanquean?",
+    catdesc_variety:"Si cambia de situaciones o se vuelve repetitivo.",
+    catdesc_pacing:"Cómo fluye en el tiempo: sin tramos muertos, con buena escalada. No es lo mismo que duración.",
+    catdesc_boss:"La calidad y el diseño de las peleas de jefe.",
+    catdesc_physics:"La simulación física: peso, colisiones, vehículos, ragdolls.",
+    catdesc_soundtrack:"La música como obra: ¿la escucharías fuera del juego?",
+    catdesc_voices:"La actuación de voz, nada más.",
+    catdesc_animations:"Cómo se mueven las cosas: fluidez, peso, transiciones.",
+    catdesc_atmosphere:"El clima que genera: opresivo, acogedor, melancólico… La suma de arte, sonido y ritmo.",
+    catdesc_characters:"Si los personajes son memorables, tienen desarrollo y te importan.",
+    catdesc_writing:"La calidad de la escritura: diálogos, humor, prosa. Distinto de la trama.",
+    catdesc_worldbuilding:"El lore y la coherencia del universo. Elden Ring: mundo 10, trama explícita difusa.",
+    catdesc_level_design:"Cómo están armados los mapas: layout, verticalidad, flujo, atajos.",
+    catdesc_endgame:"Qué hay después del final: actividades, NG+, raids.",
+    catdesc_coop:"Jugar en equipo contra el juego, específicamente.",
+    catdesc_community:"La gente que juega: ¿activa, tóxica, ayuda?",
+    catdesc_mods:"Soporte y calidad del ecosistema de mods.",
+    catdesc_ui:"El HUD y los menús: claros, cómodos, que no estorben. Controles es el input; esto es lo que ves.",
+    catdesc_accessibility:"Opciones para distintas necesidades: daltonismo, remapeo, asistencias, subtítulos.",
+    catdesc_tutorial:"Qué tan bien te enseña a jugar.",
+    catdesc_loading:"Los tiempos de carga. Alto = casi no se notan.",
+    catdesc_updates:"Parches, actualizaciones y respuesta de los devs después del lanzamiento.",
+    catdesc_monetization:"Micropagos, DLC abusivo, battle pass, pay-to-win. Alto = limpio. Un juego barato puede tener monetización horrible.",
+    catdesc_size:"Cuánto ocupa en disco, como dato.",
+    catdesc_requirements:"Qué PC necesita, como dato.",
+    catdesc_audience:"Para quién es, como dato: chicos, adultos, fans del género…",
+    catdesc_platform:"Dónde lo jugaste, como dato.",
+    g_gameplay:"Jugabilidad", g_av:"Audio y visuales", g_content:"Contenido e historia", g_social:"Social",
+    g_tech:"Técnico", g_value:"Valor", g_info:"Datos (info)",
+    meter_blocks:"Bloques", meter_fine:"Barra fina", meter_squares:"Cuadrados", meter_diamonds:"Diamantes",
+    meter_hearts:"Corazones", meter_percent:"Porcentaje",
+    t_labels:"Textos de la reseña", labels_hint:"Cambiá cómo se llama cada sección. Si lo dejás vacío usa el texto por defecto.",
+    labels_reset:"Restaurar textos", labels_open:"Personalizar los textos de la reseña",
+    lblf_best:"Título de «lo mejor»", lblf_worst:"Título de «lo peor»", lblf_breakdown:"Título del desglose",
+    lblf_verdict:"Título de la opinión", lblf_tip:"Palabra para el consejo", lblf_recoq:"Pregunta de recomendación",
+    lblf_oneline:"«En una frase»", lblf_scores:"Palabra para las notas", lblf_forfans:"«Para fans de»",
+    lblf_hours:"Texto de horas jugadas", lblf_pros:"Título de pros", lblf_cons:"Título de contras",
+    t_labels_reset:"Textos restaurados.",
+    t_sections:"Secciones extra", sections_hint:"Bloques de texto libre para contar más: la historia, el rendimiento, para quién es…",
+    addsec_default:"＋ Añadir sección…", addsec_custom:"Sección propia…", sec_new:"Nueva sección",
+    ph_sec_title:"Título de la sección", ph_sec_body:"Escribí lo que quieras contar acá…",
+    sec_story:"Resumen de la historia", sec_howplays:"Cómo se juega", sec_forwho:"Para quién es",
+    sec_tech:"Rendimiento técnico", sec_compare:"Comparación con otros", sec_tips:"Consejos para empezar",
+    sec_bugs:"Bugs y problemas", sec_dlc:"DLC y extras", sec_multi:"Multijugador", sec_mods:"Mods",
+    sec_length:"Cuánto dura", sec_music:"Banda sonora", sec_achievements:"Logros",
+    sec_experience:"Mi experiencia", sec_improve:"Lo que mejoraría", sec_warnings:"Advertencias", sec_closing:"Nota final",
+    sec_up:"Subir", sec_down:"Bajar",
+    tpl_best:"Lo mejor", tpl_worst:"Lo peor", tpl_breakdown:"Desglose", tpl_verdict:"Opinión", tpl_tip:"Consejo", tpl_hours:"h jugadas",
     tpl_pros:"Pros", tpl_cons:"Contras", tpl_review:"Reseña", tpl_oneline:"En una frase", tpl_best_s:"Lo mejor",
     tpl_worst_s:"Lo peor", tpl_scores:"Notas", tpl_forfans:"Para fans de",
     rc_q:"¿Lo recomiendo?", rc_yes:"Sí, sin vueltas.", rc_sale:"Sí, pero solo en oferta.", rc_no:"No, al menos por ahora.",
     rc_short_yes:"Recomendado", rc_short_sale:"Recomendado (solo en oferta)", rc_short_no:"No recomendado",
     rc_like:"Si te gustó [i]{x}[/i], entrá sin miedo.", rc_like_min:"Si te gustó [i]{x}[/i], este también es para vos.",
     tdesc_deluxe:"Tu formato insignia: estrellas, pros y contras, desglose con barras y veredicto.",
-    tdesc_ficha:"Tarjeta compacta con el nombre del juego de título: se lee en diez segundos.",
+    tdesc_ficha:"Tarjeta compacta, todo en una línea por sección: se lee en diez segundos.",
     tdesc_minimal:"Corto y al pie: nota, pros, contras y una línea de veredicto.",
     tdesc_clasico:"El clásico «Final Score» con su «Score Breakdown», sobrio y directo.",
     ideas:[
@@ -543,7 +737,7 @@ const I18N = {
     hint_modes:'<b style="color:#8fd3ff">SCORE</b> counts toward the average · <b style="color:#f0c142">INFO</b> is just a free-text note. Tap each row\'s label to switch it.',
     t_best:"The best", t_worst:"The worst", b_add:"Add", ph_pro:"Something you loved", ph_con:"Something that bugged you",
     t_words:"Your words", l_tagline:"One line that sums up the game", ph_tagline:"Popped in for ten minutes, walked out three hours later.",
-    idea_title:"Give me an idea", l_verdict:"Verdict", ph_verdict:"What the game left you with, who it's for, what makes it special…",
+    idea_title:"Give me an idea", l_verdict:"Your take", ph_verdict:"What the game left you with, who it's for, what makes it special…",
     l_tip:"Tip (optional)", ph_tip:"Play it at x4 speed for maximum dopamine.",
     l_like:"Recommend it to fans of… (optional)", ph_like:"Vampire Survivors",
     l_reco:"Do you recommend it?", reco_yes:"Yes, no doubt", reco_sale:"Only on sale", reco_no:"No", reco_custom:"I'll write it",
@@ -567,14 +761,100 @@ const I18N = {
     cat_replay:"Replayability", cat_price:"Price", cat_difficulty:"Difficulty", cat_duration:"Length",
     cat_progression:"Progression", cat_stability:"Stability", cat_controls:"Controls", cat_multiplayer:"Multiplayer",
     cat_originality:"Originality", cat_exploration:"Exploration",
-    tpl_best:"The best", tpl_worst:"The worst", tpl_breakdown:"Breakdown", tpl_verdict:"Verdict", tpl_tip:"Tip", tpl_hours:"h played",
+    cat_combat:"Combat", cat_balance:"Balance", cat_ai:"Enemy AI", cat_variety:"Variety",
+    cat_pacing:"Pacing", cat_boss:"Boss fights", cat_physics:"Physics",
+    cat_soundtrack:"Soundtrack", cat_voices:"Voice acting", cat_animations:"Animations", cat_atmosphere:"Atmosphere",
+    cat_characters:"Characters", cat_writing:"Writing", cat_worldbuilding:"World-building", cat_level_design:"Level design",
+    cat_endgame:"Endgame", cat_coop:"Co-op", cat_community:"Community", cat_mods:"Mods",
+    cat_ui:"UI & menus", cat_accessibility:"Accessibility", cat_tutorial:"Tutorial",
+    cat_loading:"Loading times", cat_updates:"Post-launch support", cat_monetization:"Monetization",
+    cat_size:"Install size", cat_requirements:"PC requirements", cat_audience:"Audience", cat_platform:"Platform",
+    grip_title:"Drag to reorder",
+    l_preset:"Game type", preset_custom:"Custom", preset_weighs:"Weighs more:", preset_less:"Weighs less:", preset_even:"Every category weighs the same.",
+    preset_applied:"«{x}» set applied.", w_title:"Weight in the average. Tap to change: ×1 → ×1.5 → ×2 → ×3 → ×0.5",
+    save_name_prompt:"Name to identify this review in the history (you can leave it empty):",
+    hist_untitled:"Review from {d}",
+    preset_balanced:"Balanced (everything weighs the same)", preset_roguelike:"Roguelike / Roguelite", preset_rpg_story:"Story-driven RPG",
+    preset_shooter_comp:"Competitive shooter", preset_soulslike:"Souls-like", preset_metroidvania:"Metroidvania",
+    preset_platformer:"Platformer", preset_puzzle:"Puzzle", preset_horror:"Horror", preset_open_world:"Open world",
+    preset_strategy:"Strategy", preset_sim:"Simulation / management", preset_sandbox:"Sandbox / survival",
+    preset_rhythm:"Rhythm / music", preset_sports_racing:"Sports / racing", preset_deckbuilder:"Deckbuilder / cards",
+    preset_visual_novel:"Visual novel / narrative adventure", preset_party:"Party / co-op", preset_indie:"Experimental indie",
+    catdesc_gameplay:"How it feels to play overall: the loop, the mechanics, the minute-to-minute fun. The global score of the experience.",
+    catdesc_graphics:"The technical side: resolution, textures, lighting, visual polish. How good it looks in raw power.",
+    catdesc_art:"The style and aesthetic vision, beyond graphical power. Balatro: graphics 6, art direction 10.",
+    catdesc_sound:"Audio as a whole: effects, ambience, mix, and the music as part of it.",
+    catdesc_story:"The plot: what happens, whether it hooks you, whether it lands the ending.",
+    catdesc_content:"How much there is to do: modes, items, areas, activities. It's quantity.",
+    catdesc_immersion:"How much it absorbs you and makes you forget you're playing. Heavy menus or constant loading break it.",
+    catdesc_performance:"FPS, smoothness and optimization.",
+    catdesc_replay:"Whether you want to play it again after finishing.",
+    catdesc_price:"Whether the base price is worth what it offers.",
+    catdesc_difficulty:"How hard it is, as a fact, not a score. For fair vs unfair use Balance.",
+    catdesc_duration:"How long it takes to finish, as a fact.",
+    catdesc_progression:"How satisfying it is to advance: unlocks, levels, grind that feels rewarding rather than mandatory.",
+    catdesc_stability:"Crashes, bugs and glitches. High = never breaks.",
+    catdesc_controls:"How the gamepad or keyboard responds: precision, mapping, doing what you mean.",
+    catdesc_multiplayer:"Quality of the online and multiplayer modes in general.",
+    catdesc_originality:"How fresh or novel it is.",
+    catdesc_exploration:"The joy of discovery: secrets, corners, rewards for being curious.",
+    catdesc_combat:"Just the fighting system: hits, dodges, weapons, feedback. If combat is 90% of the game, you may not need it separate from Gameplay.",
+    catdesc_balance:"Whether it's fair and well tuned: no absurd damage, broken weapons or lopsided classes. Sekiro is hard (fact) and balanced (high score).",
+    catdesc_ai:"How regular enemies behave: dumb, or do they flank you?",
+    catdesc_variety:"Whether it keeps changing things up or gets repetitive.",
+    catdesc_pacing:"How it flows over time: no dead stretches, good escalation. Not the same as length.",
+    catdesc_boss:"The quality and design of boss fights.",
+    catdesc_physics:"The physics simulation: weight, collisions, vehicles, ragdolls.",
+    catdesc_soundtrack:"The music as a work of its own: would you listen to it outside the game?",
+    catdesc_voices:"The voice acting, nothing else.",
+    catdesc_animations:"How things move: fluidity, weight, transitions.",
+    catdesc_atmosphere:"The mood it creates: oppressive, cozy, melancholic… The sum of art, sound and pacing.",
+    catdesc_characters:"Whether the characters are memorable, grow, and matter to you.",
+    catdesc_writing:"The quality of the writing: dialogue, humor, prose. Different from the plot.",
+    catdesc_worldbuilding:"The lore and coherence of the universe. Elden Ring: world 10, explicit plot fuzzy.",
+    catdesc_level_design:"How the maps are built: layout, verticality, flow, shortcuts.",
+    catdesc_endgame:"What's there after the ending: activities, NG+, raids.",
+    catdesc_coop:"Playing as a team against the game, specifically.",
+    catdesc_community:"The people playing: active, toxic, helpful?",
+    catdesc_mods:"Support and quality of the modding ecosystem.",
+    catdesc_ui:"The HUD and menus: clear, comfortable, out of the way. Controls is the input; this is what you see.",
+    catdesc_accessibility:"Options for different needs: colorblind modes, remapping, assists, subtitles.",
+    catdesc_tutorial:"How well it teaches you to play.",
+    catdesc_loading:"Loading times. High = you barely notice them.",
+    catdesc_updates:"Patches, updates and developer responsiveness after launch.",
+    catdesc_monetization:"Microtransactions, abusive DLC, battle passes, pay-to-win. High = clean. A cheap game can still have awful monetization.",
+    catdesc_size:"How much disk space it takes, as a fact.",
+    catdesc_requirements:"What PC it needs, as a fact.",
+    catdesc_audience:"Who it's for, as a fact: kids, adults, genre fans…",
+    catdesc_platform:"Where you played it, as a fact.",
+    g_gameplay:"Gameplay", g_av:"Audio & visuals", g_content:"Story & content", g_social:"Social",
+    g_tech:"Technical", g_value:"Value", g_info:"Facts (info)",
+    meter_blocks:"Blocks", meter_fine:"Fine bar", meter_squares:"Squares", meter_diamonds:"Diamonds",
+    meter_hearts:"Hearts", meter_percent:"Percentage",
+    t_labels:"Review wording", labels_hint:"Rename each section as it shows up in the review. Leave it empty for the default wording.",
+    labels_reset:"Reset wording", labels_open:"Customize the review wording",
+    lblf_best:"«The best» heading", lblf_worst:"«The worst» heading", lblf_breakdown:"Breakdown heading",
+    lblf_verdict:"Final-thoughts heading", lblf_tip:"Word for the tip", lblf_recoq:"Recommendation question",
+    lblf_oneline:"«In one line» label", lblf_scores:"Word for the scores", lblf_forfans:"«For fans of» label",
+    lblf_hours:"Hours-played text", lblf_pros:"Pros heading", lblf_cons:"Cons heading",
+    t_labels_reset:"Wording reset.",
+    t_sections:"Extra sections", sections_hint:"Free-text blocks to say more: the story, performance, who it's for…",
+    addsec_default:"＋ Add section…", addsec_custom:"Custom section…", sec_new:"New section",
+    ph_sec_title:"Section title", ph_sec_body:"Write whatever you want to say here…",
+    sec_story:"Story summary", sec_howplays:"How it plays", sec_forwho:"Who it's for",
+    sec_tech:"Technical performance", sec_compare:"How it compares", sec_tips:"Beginner tips",
+    sec_bugs:"Bugs & issues", sec_dlc:"DLC & extras", sec_multi:"Multiplayer", sec_mods:"Mods",
+    sec_length:"How long it takes", sec_music:"Soundtrack", sec_achievements:"Achievements",
+    sec_experience:"My experience", sec_improve:"What I'd improve", sec_warnings:"Content warnings", sec_closing:"Closing note",
+    sec_up:"Move up", sec_down:"Move down",
+    tpl_best:"The best", tpl_worst:"The worst", tpl_breakdown:"Breakdown", tpl_verdict:"Final thoughts", tpl_tip:"Tip", tpl_hours:"h played",
     tpl_pros:"Pros", tpl_cons:"Cons", tpl_review:"Review", tpl_oneline:"In one line", tpl_best_s:"Best",
     tpl_worst_s:"Worst", tpl_scores:"Scores", tpl_forfans:"For fans of",
     rc_q:"Do I recommend it?", rc_yes:"Yes, no doubt.", rc_sale:"Yes, but only on sale.", rc_no:"No, at least for now.",
     rc_short_yes:"Recommended", rc_short_sale:"Recommended (only on sale)", rc_short_no:"Not recommended",
     rc_like:"If you liked [i]{x}[/i], dive right in.", rc_like_min:"If you liked [i]{x}[/i], this one's for you too.",
     tdesc_deluxe:"Your flagship format: stars, pros and cons, a bar breakdown and a verdict.",
-    tdesc_ficha:"Compact card with the game's name as the title: reads in ten seconds.",
+    tdesc_ficha:"Compact card, one line per section: reads in ten seconds.",
     tdesc_minimal:"Short and sweet: score, pros, cons and a one-line verdict.",
     tdesc_clasico:"The classic «Final Score» with its «Score Breakdown», clean and direct.",
     ideas:[
@@ -601,24 +881,138 @@ const CAT_KEYS = [
   {e:"🌌", k:"cat_immersion"}, {e:"⚙️", k:"cat_performance"}, {e:"🔁", k:"cat_replay"}, {e:"💰", k:"cat_price"},
 ];
 const MENU_CATS = [
-  {e:"🎨", k:"cat_art", mode:"score"}, {e:"🌌", k:"cat_immersion", mode:"score"},
-  {e:"🧠", k:"cat_difficulty", mode:"info"}, {e:"⏳", k:"cat_duration", mode:"info"},
-  {e:"📈", k:"cat_progression", mode:"score"}, {e:"🐛", k:"cat_stability", mode:"score"},
-  {e:"🕹️", k:"cat_controls", mode:"score"}, {e:"👥", k:"cat_multiplayer", mode:"score"},
-  {e:"💡", k:"cat_originality", mode:"score"}, {e:"🗺️", k:"cat_exploration", mode:"score"},
+  // Jugabilidad
+  {g:"g_gameplay", e:"🎮", k:"cat_gameplay", mode:"score"}, {g:"g_gameplay", e:"⚔️", k:"cat_combat", mode:"score"},
+  {g:"g_gameplay", e:"🕹️", k:"cat_controls", mode:"score"}, {g:"g_gameplay", e:"⚖️", k:"cat_balance", mode:"score"},
+  {g:"g_gameplay", e:"🤖", k:"cat_ai", mode:"score"}, {g:"g_gameplay", e:"🎲", k:"cat_variety", mode:"score"},
+  {g:"g_gameplay", e:"🏃", k:"cat_pacing", mode:"score"}, {g:"g_gameplay", e:"📈", k:"cat_progression", mode:"score"},
+  {g:"g_gameplay", e:"👹", k:"cat_boss", mode:"score"}, {g:"g_gameplay", e:"🧪", k:"cat_physics", mode:"score"},
+  // Audio y visuales
+  {g:"g_av", e:"🖥️", k:"cat_graphics", mode:"score"}, {g:"g_av", e:"🎨", k:"cat_art", mode:"score"},
+  {g:"g_av", e:"🎵", k:"cat_sound", mode:"score"}, {g:"g_av", e:"🎼", k:"cat_soundtrack", mode:"score"},
+  {g:"g_av", e:"🎙️", k:"cat_voices", mode:"score"}, {g:"g_av", e:"💃", k:"cat_animations", mode:"score"},
+  {g:"g_av", e:"🌫️", k:"cat_atmosphere", mode:"score"}, {g:"g_av", e:"🌌", k:"cat_immersion", mode:"score"},
+  // Contenido e historia
+  {g:"g_content", e:"📖", k:"cat_story", mode:"score"}, {g:"g_content", e:"👤", k:"cat_characters", mode:"score"},
+  {g:"g_content", e:"✍️", k:"cat_writing", mode:"score"}, {g:"g_content", e:"🗿", k:"cat_worldbuilding", mode:"score"},
+  {g:"g_content", e:"🗺️", k:"cat_exploration", mode:"score"}, {g:"g_content", e:"🏗️", k:"cat_level_design", mode:"score"},
+  {g:"g_content", e:"📦", k:"cat_content", mode:"score"}, {g:"g_content", e:"🔁", k:"cat_replay", mode:"score"},
+  {g:"g_content", e:"🏁", k:"cat_endgame", mode:"score"},
+  // Social
+  {g:"g_social", e:"👥", k:"cat_multiplayer", mode:"score"}, {g:"g_social", e:"🤝", k:"cat_coop", mode:"score"},
+  {g:"g_social", e:"💬", k:"cat_community", mode:"score"}, {g:"g_social", e:"🔧", k:"cat_mods", mode:"score"},
+  // Técnico
+  {g:"g_tech", e:"⚙️", k:"cat_performance", mode:"score"}, {g:"g_tech", e:"🐛", k:"cat_stability", mode:"score"},
+  {g:"g_tech", e:"🖱️", k:"cat_ui", mode:"score"}, {g:"g_tech", e:"♿", k:"cat_accessibility", mode:"score"},
+  {g:"g_tech", e:"🎓", k:"cat_tutorial", mode:"score"}, {g:"g_tech", e:"⏱️", k:"cat_loading", mode:"score"},
+  {g:"g_tech", e:"🔄", k:"cat_updates", mode:"score"},
+  // Valor
+  {g:"g_value", e:"💰", k:"cat_price", mode:"score"}, {g:"g_value", e:"💳", k:"cat_monetization", mode:"score"},
+  {g:"g_value", e:"💡", k:"cat_originality", mode:"score"},
+  // Datos (info)
+  {g:"g_info", e:"🧠", k:"cat_difficulty", mode:"info"}, {g:"g_info", e:"⏳", k:"cat_duration", mode:"info"},
+  {g:"g_info", e:"💾", k:"cat_size", mode:"info"}, {g:"g_info", e:"💻", k:"cat_requirements", mode:"info"},
+  {g:"g_info", e:"🎯", k:"cat_audience", mode:"info"}, {g:"g_info", e:"📱", k:"cat_platform", mode:"info"},
 ];
+const CAT_GROUPS = ["g_gameplay","g_av","g_content","g_social","g_tech","g_value","g_info"];
 const ALL_CAT_KEYS = ["cat_gameplay","cat_graphics","cat_art","cat_sound","cat_story","cat_content",
   "cat_immersion","cat_performance","cat_replay","cat_price","cat_difficulty","cat_duration",
-  "cat_progression","cat_stability","cat_controls","cat_multiplayer","cat_originality","cat_exploration"];
+  "cat_progression","cat_stability","cat_controls","cat_multiplayer","cat_originality","cat_exploration",
+  "cat_combat","cat_balance","cat_ai","cat_variety","cat_pacing","cat_boss","cat_physics","cat_soundtrack",
+  "cat_voices","cat_animations","cat_atmosphere","cat_characters","cat_writing","cat_worldbuilding",
+  "cat_level_design","cat_endgame","cat_coop","cat_community","cat_mods","cat_ui","cat_accessibility",
+  "cat_tutorial","cat_loading","cat_updates","cat_monetization","cat_size","cat_requirements",
+  "cat_audience","cat_platform"];
+
+/* sets por tipo de juego: qué categorías entran y con qué peso (w) en el promedio */
+const CAT_EMOJI = Object.fromEntries(MENU_CATS.map(c => [c.k, c.e]));
+const pc = (k, w, mode) => ({k, w, mode: mode || "score"});
+const PRESETS = [
+  {id:"balanced", cats:[pc("cat_gameplay",1), pc("cat_graphics",1), pc("cat_art",1), pc("cat_sound",1), pc("cat_story",1),
+    pc("cat_content",1), pc("cat_immersion",1), pc("cat_performance",1), pc("cat_replay",1), pc("cat_price",1)]},
+  {id:"roguelike", cats:[pc("cat_gameplay",3), pc("cat_replay",3), pc("cat_progression",2), pc("cat_variety",2), pc("cat_balance",1.5),
+    pc("cat_art",1), pc("cat_sound",1), pc("cat_performance",1), pc("cat_price",1), pc("cat_difficulty",1,"info")]},
+  {id:"rpg_story", cats:[pc("cat_story",3), pc("cat_characters",3), pc("cat_writing",2), pc("cat_worldbuilding",2), pc("cat_immersion",2),
+    pc("cat_gameplay",1.5), pc("cat_content",1.5), pc("cat_voices",1), pc("cat_art",1), pc("cat_sound",1), pc("cat_performance",1),
+    pc("cat_price",1), pc("cat_duration",1,"info")]},
+  {id:"shooter_comp", cats:[pc("cat_gameplay",3), pc("cat_balance",3), pc("cat_multiplayer",3), pc("cat_performance",2.5), pc("cat_controls",2),
+    pc("cat_stability",2), pc("cat_community",1.5), pc("cat_monetization",1.5), pc("cat_graphics",1), pc("cat_sound",1)]},
+  {id:"soulslike", cats:[pc("cat_combat",3), pc("cat_boss",3), pc("cat_level_design",2.5), pc("cat_exploration",2), pc("cat_balance",2),
+    pc("cat_atmosphere",2), pc("cat_worldbuilding",1.5), pc("cat_controls",1.5), pc("cat_art",1), pc("cat_sound",1), pc("cat_performance",1),
+    pc("cat_difficulty",1,"info")]},
+  {id:"metroidvania", cats:[pc("cat_exploration",3), pc("cat_level_design",3), pc("cat_controls",2), pc("cat_art",2), pc("cat_combat",1.5),
+    pc("cat_boss",1.5), pc("cat_atmosphere",1.5), pc("cat_progression",1.5), pc("cat_sound",1.5), pc("cat_performance",1)]},
+  {id:"platformer", cats:[pc("cat_controls",3), pc("cat_level_design",3), pc("cat_gameplay",2), pc("cat_animations",1.5), pc("cat_art",1.5),
+    pc("cat_sound",1.5), pc("cat_variety",1.5), pc("cat_performance",1), pc("cat_difficulty",1,"info"), pc("cat_duration",1,"info")]},
+  {id:"puzzle", cats:[pc("cat_gameplay",3), pc("cat_originality",2.5), pc("cat_balance",2), pc("cat_variety",2), pc("cat_ui",1),
+    pc("cat_art",1), pc("cat_sound",1), pc("cat_price",1), pc("cat_duration",1,"info")]},
+  {id:"horror", cats:[pc("cat_atmosphere",3), pc("cat_immersion",3), pc("cat_sound",2.5), pc("cat_pacing",2), pc("cat_story",1.5),
+    pc("cat_art",1.5), pc("cat_gameplay",1.5), pc("cat_graphics",1), pc("cat_performance",1)]},
+  {id:"open_world", cats:[pc("cat_exploration",3), pc("cat_worldbuilding",2.5), pc("cat_content",2.5), pc("cat_immersion",2), pc("cat_gameplay",2),
+    pc("cat_graphics",1.5), pc("cat_story",1.5), pc("cat_performance",1.5), pc("cat_stability",1.5), pc("cat_variety",1.5), pc("cat_duration",1,"info")]},
+  {id:"strategy", cats:[pc("cat_gameplay",3), pc("cat_balance",3), pc("cat_ai",2.5), pc("cat_variety",2), pc("cat_ui",2), pc("cat_replay",2),
+    pc("cat_content",1.5), pc("cat_tutorial",1), pc("cat_performance",1), pc("cat_graphics",0.5)]},
+  {id:"sim", cats:[pc("cat_gameplay",3), pc("cat_content",2), pc("cat_ui",2), pc("cat_progression",2), pc("cat_replay",1.5), pc("cat_variety",1.5),
+    pc("cat_mods",1), pc("cat_performance",1), pc("cat_graphics",0.5), pc("cat_sound",0.5)]},
+  {id:"sandbox", cats:[pc("cat_content",3), pc("cat_gameplay",2.5), pc("cat_exploration",2), pc("cat_progression",2), pc("cat_coop",1.5),
+    pc("cat_mods",1.5), pc("cat_stability",1.5), pc("cat_performance",1.5), pc("cat_updates",1), pc("cat_graphics",1)]},
+  {id:"rhythm", cats:[pc("cat_soundtrack",3), pc("cat_gameplay",3), pc("cat_controls",2.5), pc("cat_content",2), pc("cat_replay",1.5),
+    pc("cat_art",1), pc("cat_ui",1), pc("cat_difficulty",1,"info")]},
+  {id:"sports_racing", cats:[pc("cat_gameplay",3), pc("cat_controls",2.5), pc("cat_physics",2.5), pc("cat_content",1.5), pc("cat_multiplayer",1.5),
+    pc("cat_graphics",1.5), pc("cat_performance",1.5), pc("cat_monetization",1.5), pc("cat_sound",1)]},
+  {id:"deckbuilder", cats:[pc("cat_gameplay",3), pc("cat_balance",3), pc("cat_replay",3), pc("cat_variety",2), pc("cat_originality",1.5),
+    pc("cat_ui",1.5), pc("cat_art",1), pc("cat_sound",1), pc("cat_price",1)]},
+  {id:"visual_novel", cats:[pc("cat_story",3), pc("cat_writing",3), pc("cat_characters",3), pc("cat_art",2), pc("cat_soundtrack",1.5),
+    pc("cat_voices",1.5), pc("cat_ui",1), pc("cat_replay",1), pc("cat_duration",1,"info")]},
+  {id:"party", cats:[pc("cat_coop",3), pc("cat_gameplay",2.5), pc("cat_variety",2), pc("cat_multiplayer",1.5), pc("cat_content",1.5),
+    pc("cat_price",1.5), pc("cat_controls",1), pc("cat_art",1), pc("cat_sound",1)]},
+  {id:"indie", cats:[pc("cat_originality",3), pc("cat_art",2), pc("cat_gameplay",2), pc("cat_atmosphere",1.5), pc("cat_soundtrack",1.5),
+    pc("cat_price",1.5), pc("cat_story",1), pc("cat_duration",1,"info")]},
+];
+const PRESET_IDS = PRESETS.map(p => p.id);
+const WEIGHT_STEPS = [1, 1.5, 2, 3, 0.5];
+
+/* secciones de texto libre sugeridas */
+const MENU_SECS = [
+  {e:"📖", k:"sec_story"}, {e:"🎮", k:"sec_howplays"}, {e:"🎯", k:"sec_forwho"},
+  {e:"⚙️", k:"sec_tech"}, {e:"🆚", k:"sec_compare"}, {e:"💡", k:"sec_tips"},
+  {e:"🐛", k:"sec_bugs"}, {e:"📦", k:"sec_dlc"}, {e:"👥", k:"sec_multi"},
+  {e:"🔧", k:"sec_mods"}, {e:"⏱️", k:"sec_length"}, {e:"🎵", k:"sec_music"},
+  {e:"🏆", k:"sec_achievements"}, {e:"💭", k:"sec_experience"}, {e:"🔮", k:"sec_improve"},
+  {e:"⚠️", k:"sec_warnings"}, {e:"📝", k:"sec_closing"},
+];
+const ALL_SEC_KEYS = MENU_SECS.map(s => s.k);
+
+/* estilos de medidor disponibles */
+const METERS = [
+  {id:"bars", k:"meter_bars"}, {id:"blocks", k:"meter_blocks"}, {id:"fine", k:"meter_fine"},
+  {id:"squares", k:"meter_squares"}, {id:"diamonds", k:"meter_diamonds"}, {id:"dots", k:"meter_dots"},
+  {id:"stars", k:"meter_stars"}, {id:"hearts", k:"meter_hearts"}, {id:"percent", k:"meter_percent"},
+  {id:"none", k:"meter_none"},
+];
+const METER_IDS = METERS.map(m => m.id);
+
+/* textos de la reseña que se pueden personalizar */
+const LABEL_KEYS = [
+  {k:"tpl_best", d:"lblf_best"}, {k:"tpl_worst", d:"lblf_worst"},
+  {k:"tpl_breakdown", d:"lblf_breakdown"}, {k:"tpl_verdict", d:"lblf_verdict"},
+  {k:"tpl_tip", d:"lblf_tip"}, {k:"rc_q", d:"lblf_recoq"},
+  {k:"tpl_oneline", d:"lblf_oneline"}, {k:"tpl_scores", d:"lblf_scores"},
+  {k:"tpl_forfans", d:"lblf_forfans"}, {k:"tpl_hours", d:"lblf_hours"},
+  {k:"tpl_pros", d:"lblf_pros"}, {k:"tpl_cons", d:"lblf_cons"},
+];
 
 /* ---------- estado ---------- */
-const DEFAULT_SCORES = () => CAT_KEYS.map(c => ({e:c.e, n:t(c.k), v:8, mode:"score", txt:""}));
+const DEFAULT_SCORES = () => CAT_KEYS.map(c => ({e:c.e, n:t(c.k), v:8, w:1, mode:"score", txt:""}));
 function defaultState(){
   return {
     game:"", hours:"", num: loadAll().length + 1,
     tagline:"", verdict:"", tip:"", likeIf:"",
     reco:"yes", recoCustom:"",
     scores: DEFAULT_SCORES(),
+    preset: "balanced",
+    sections: [],
+    labels: {},
     pros:["",""], cons:[""],
     override:false, overrideVal:80,
     template:"deluxe", meter:"bars",
@@ -631,15 +1025,22 @@ function mergeState(d){
   const out = {...s, ...d};
   out.scores = Array.isArray(d.scores) ? d.scores.map(c => ({
     e:String(c.e ?? "⭐"), n:String(c.n ?? "Categoría"), v:+c.v || 0,
+    w: (+c.w > 0 && +c.w <= 10) ? +c.w : 1,
     mode: c.mode === "info" ? "info" : "score",
     txt: typeof c.txt === "string" ? c.txt : "",
   })) : s.scores;
+  out.preset = (typeof d.preset === "string" && (d.preset === "" || PRESET_IDS.includes(d.preset))) ? d.preset : "";
+  out.sections = Array.isArray(d.sections) ? d.sections.map(x => ({
+    e: String(x?.e ?? "📝"), title: String(x?.title ?? ""), body: String(x?.body ?? ""),
+  })) : [];
+  out.labels = (d.labels && typeof d.labels === "object" && !Array.isArray(d.labels)) ? {...d.labels} : {};
+  Object.keys(out.labels).forEach(k => { out.labels[k] = String(out.labels[k] ?? ""); });
   out.pros = Array.isArray(d.pros) ? d.pros.map(String) : s.pros;
   out.cons = Array.isArray(d.cons) ? d.cons.map(String) : s.cons;
   out.recoCustom = typeof out.recoCustom === "string" ? out.recoCustom : "";
   if(!["yes","sale","no","custom"].includes(out.reco)) out.reco = "yes";
   if(!["deluxe","ficha","minimal","clasico"].includes(out.template)) out.template = "deluxe";
-  if(!["bars","stars","dots","none"].includes(out.meter)) out.meter = "bars";
+  if(!METER_IDS.includes(out.meter)) out.meter = "bars";
   return out;
 }
 let state = mergeState(lsGet(LS_DRAFT, null));
@@ -647,33 +1048,65 @@ let state = mergeState(lsGet(LS_DRAFT, null));
 /* ---------- helpers de formato ---------- */
 const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
 const pad = n => String(Math.max(1, parseInt(n)||1)).padStart(3,"0");
-const fmt = v => Number.isInteger(v) ? String(v) : v.toFixed(1);
+const fmt = v => {
+  const n = Math.round(v * 100) / 100;
+  if(Number.isInteger(n)) return String(n);
+  return n.toFixed(2).replace(/0$/, "");
+};
 const clean = arr => arr.map(x => x.trim()).filter(Boolean);
+/* texto de una sección: el personalizado si existe, si no el del idioma */
+function L(k){
+  const v = state && state.labels ? state.labels[k] : "";
+  return (typeof v === "string" && v.trim()) ? v.trim() : t(k);
+}
 function starStr(n){ n = clamp(Math.round(n),0,5); return "★".repeat(n) + "☆".repeat(5-n); }
 const starsFinal = final => starStr(final/20);
 const stars5 = v => starStr(v/2);
+function heartStr(n){ n = clamp(Math.round(n),0,5); return "♥".repeat(n) + "♡".repeat(5-n); }
+const hearts5 = v => heartStr(v/2);
+const EIGHTHS = ["","▏","▎","▍","▌","▋","▊","▉"];
+function fineBar(v){
+  v = clamp(v,0,10);
+  let full = Math.floor(v);
+  let idx = Math.round((v - full) * 8);
+  if(idx === 8){ full += 1; idx = 0; }
+  if(full >= 10){ full = 10; idx = 0; }
+  const part = idx ? EIGHTHS[idx] : "";
+  const empty = 10 - full - (part ? 1 : 0);
+  return "█".repeat(full) + part + "░".repeat(Math.max(0, empty));
+}
+const METER_PAIRS = {bars:["▰","▱"], blocks:["█","░"], squares:["■","□"], diamonds:["◆","◇"], dots:["●","○"]};
 function meterStr(v, meter){
-  const r = clamp(Math.round(v),0,10);
-  if(meter === "bars") return "▰".repeat(r) + "▱".repeat(10-r);
-  if(meter === "dots") return "●".repeat(r) + "○".repeat(10-r);
+  const pair = METER_PAIRS[meter];
+  if(pair){ const r = clamp(Math.round(v),0,10); return pair[0].repeat(r) + pair[1].repeat(10-r); }
   if(meter === "stars") return stars5(v);
+  if(meter === "hearts") return hearts5(v);
+  if(meter === "fine") return fineBar(v);
+  if(meter === "percent") return Math.round(clamp(v,0,10) * 10) + "%";
   return "";
 }
 function computeFinal(s){
   if(s.override) return clamp(Math.round(+s.overrideVal || 0), 0, 100);
   const scored = s.scores.filter(c => c.mode !== "info");
   if(!scored.length) return 0;
-  return clamp(Math.round(scored.reduce((a,c) => a + c.v, 0) / scored.length * 10), 0, 100);
+  // promedio ponderado: cada categoría aporta según su peso w
+  const totalW = scored.reduce((a,c) => a + (c.w > 0 ? c.w : 1), 0);
+  const sum = scored.reduce((a,c) => a + c.v * (c.w > 0 ? c.w : 1), 0);
+  return clamp(Math.round(sum / totalW * 10), 0, 100);
 }
+const fmtW = w => "×" + (Number.isInteger(w) ? w : String(w).replace(/^0\./, "."));
 function bbList(items){ return "[list]\n" + items.map(i => "[*]" + i).join("\n") + "\n[/list]"; }
 function scoreLine(c, meter){
   const f = fmt(c.v);
   if(meter === "none") return `${c.e} [b]${c.n}[/b] — ${f}/10`;
+  if(meter === "percent") return `${meterStr(c.v, meter)} — ${c.e} [b]${c.n}[/b]`;
   return `${meterStr(c.v, meter)} ${f} — ${c.e} [b]${c.n}[/b]`;
 }
+/* bloques de texto libre */
+function secList(s){ return (s.sections || []).filter(x => x.title.trim() || x.body.trim()); }
 const RECO_EMOJI = {yes:"✅", sale:"🟡", no:"❌"};
 function recoLine(s){
-  const q = `[b]${t("rc_q")}[/b]`;
+  const q = `[b]${L("rc_q")}[/b]`;
   let line;
   if(s.reco === "custom"){
     const txt = s.recoCustom.trim();
@@ -697,77 +1130,89 @@ function recoShort(s){
 const tdesc = tpl => t("tdesc_" + tpl);
 const TEMPLATES = {
   deluxe(s, final){
-    const L = [];
-    L.push(`[h1]${starsFinal(final)} — ${final}/100[/h1]`);
-    if(s.tagline.trim()) L.push(`[i]«${s.tagline.trim()}»[/i]`);
+    const P = [];
+    P.push(`[h1]${starsFinal(final)} — ${final}/100[/h1]`);
+    if(s.tagline.trim()) P.push(`[i]«${s.tagline.trim()}»[/i]`);
     const pros = clean(s.pros), cons = clean(s.cons);
-    if(pros.length){ L.push(""); L.push(`[b]✔ ${t("tpl_best")}[/b]`); L.push(bbList(pros)); }
-    if(cons.length){ L.push(""); L.push(`[b]✘ ${t("tpl_worst")}[/b]`); L.push(bbList(cons)); }
+    if(pros.length){ P.push(""); P.push(`[b]✔ ${L("tpl_best")}[/b]`); P.push(bbList(pros)); }
+    if(cons.length){ P.push(""); P.push(`[b]✘ ${L("tpl_worst")}[/b]`); P.push(bbList(cons)); }
     const scored = s.scores.filter(c => c.mode !== "info");
     const infos = s.scores.filter(c => c.mode === "info" && c.txt.trim());
     if(scored.length || infos.length){
-      L.push(""); L.push(`[h3]📊 ${t("tpl_breakdown")}[/h3]`);
-      scored.forEach(c => L.push(scoreLine(c, s.meter)));
-      infos.forEach(c => L.push(`${c.e} [b]${c.n}:[/b] ${c.txt.trim()}`));
+      P.push(""); P.push(`[h3]📊 ${L("tpl_breakdown")}[/h3]`);
+      scored.forEach(c => P.push(scoreLine(c, s.meter)));
+      infos.forEach(c => P.push(`${c.e} [b]${c.n}:[/b] ${c.txt.trim()}`));
     }
-    if(s.verdict.trim()){ L.push(""); L.push(`[h3]💬 ${t("tpl_verdict")}[/h3]`); L.push(s.verdict.trim()); }
-    if(s.tip.trim()){ L.push(""); L.push(`💡 [b]${t("tpl_tip")}:[/b] ${s.tip.trim()}`); }
+    secList(s).forEach(x => {
+      P.push(""); P.push(`[h3]${x.e} ${x.title.trim() || t("sec_new")}[/h3]`);
+      if(x.body.trim()) P.push(x.body.trim());
+    });
+    if(s.verdict.trim()){ P.push(""); P.push(`[h3]💬 ${L("tpl_verdict")}[/h3]`); P.push(s.verdict.trim()); }
+    if(s.tip.trim()){ P.push(""); P.push(`💡 [b]${L("tpl_tip")}:[/b] ${s.tip.trim()}`); }
     const rl = recoLine(s);
-    if(rl){ L.push(""); L.push(rl); }
-    if(s.hours.trim()){ L.push(""); L.push("[hr][/hr]"); L.push(`[i]${s.hours.trim()} ${t("tpl_hours")}[/i]`); }
-    return L.join("\n").replace(/\n{3,}/g, "\n\n");
+    if(rl){ P.push(""); P.push(rl); }
+    if(s.hours.trim()){ P.push(""); P.push("[hr][/hr]"); P.push(`[i]${s.hours.trim()} ${L("tpl_hours")}[/i]`); }
+    return P.join("\n").replace(/\n{3,}/g, "\n\n");
   },
   minimal(s, final){
-    const L = [];
-    L.push(`[h1]${final}/100[/h1]`);
-    if(s.tagline.trim()) L.push(`[i]«${s.tagline.trim()}»[/i]`);
+    const P = [];
+    P.push(`[h1]${final}/100[/h1]`);
+    if(s.tagline.trim()) P.push(`[i]«${s.tagline.trim()}»[/i]`);
     const pros = clean(s.pros), cons = clean(s.cons);
-    if(pros.length){ L.push(""); L.push(`✅ [b]${t("tpl_pros")}[/b]`); L.push(bbList(pros)); }
-    if(cons.length){ L.push(""); L.push(`❌ [b]${t("tpl_cons")}[/b]`); L.push(bbList(cons)); }
+    if(pros.length){ P.push(""); P.push(`✅ [b]${L("tpl_pros")}[/b]`); P.push(bbList(pros)); }
+    if(cons.length){ P.push(""); P.push(`❌ [b]${L("tpl_cons")}[/b]`); P.push(bbList(cons)); }
+    secList(s).forEach(x => {
+      P.push(""); P.push(`${x.e} [b]${x.title.trim() || t("sec_new")}:[/b] ${x.body.trim()}`.trim());
+    });
     const like = s.likeIf.trim();
     let ver = s.verdict.trim();
     if(like) ver += (ver ? " " : "") + t("rc_like_min").replace("{x}", like);
-    if(ver){ L.push(""); L.push(`[b]${t("tpl_verdict")}:[/b] ${ver}`); }
-    if(s.tip.trim()){ L.push(""); L.push(`💡 ${s.tip.trim()}`); }
+    if(ver){ P.push(""); P.push(`[b]${L("tpl_verdict")}:[/b] ${ver}`); }
+    if(s.tip.trim()){ P.push(""); P.push(`💡 ${s.tip.trim()}`); }
     const rs = recoShort(s);
-    if(rs){ L.push(""); L.push(rs); }
-    return L.join("\n").replace(/\n{3,}/g, "\n\n");
+    if(rs){ P.push(""); P.push(rs); }
+    return P.join("\n").replace(/\n{3,}/g, "\n\n");
   },
   ficha(s, final){
-    const L = [];
-    L.push(`[h1]${s.game.trim() || t("tpl_review")} — ${final}/100 ${starsFinal(final)}[/h1]`);
-    if(s.tagline.trim()) L.push(`[b]${t("tpl_oneline")}:[/b] «${s.tagline.trim()}»`);
-    L.push("");
+    const P = [];
+    P.push(`[h1]${final}/100 ${starsFinal(final)}[/h1]`);
+    if(s.tagline.trim()) P.push(`[b]${L("tpl_oneline")}:[/b] «${s.tagline.trim()}»`);
+    P.push("");
     const pros = clean(s.pros), cons = clean(s.cons);
-    if(pros.length) L.push(`✔ [b]${t("tpl_best_s")}:[/b] ${pros.join(" · ")}`);
-    if(cons.length) L.push(`✘ [b]${t("tpl_worst_s")}:[/b] ${cons.join(" · ")}`);
+    if(pros.length) P.push(`✔ [b]${L("tpl_best")}:[/b] ${pros.join(" · ")}`);
+    if(cons.length) P.push(`✘ [b]${L("tpl_worst")}:[/b] ${cons.join(" · ")}`);
     const scored = s.scores.filter(c => c.mode !== "info");
     const infos = s.scores.filter(c => c.mode === "info" && c.txt.trim());
-    if(scored.length) L.push(`📊 [b]${t("tpl_scores")}:[/b] ${scored.map(c => `${c.n} ${fmt(c.v)}`).join(" · ")}`);
-    infos.forEach(c => L.push(`${c.e} [b]${c.n}:[/b] ${c.txt.trim()}`));
-    if(s.likeIf.trim()) L.push(`🎯 [b]${t("tpl_forfans")}:[/b] ${s.likeIf.trim()}`);
-    if(s.verdict.trim()){ L.push(""); L.push(s.verdict.trim()); }
-    if(s.tip.trim()){ L.push(""); L.push(`💡 ${s.tip.trim()}`); }
-    const tail = [recoShort(s), s.hours.trim() ? `${s.hours.trim()} ${t("tpl_hours")}` : ""].filter(Boolean).join(" · ");
-    if(tail){ L.push(""); L.push(`[b]${tail}[/b]`); }
-    return L.join("\n").replace(/\n{3,}/g, "\n\n");
+    if(scored.length) P.push(`📊 [b]${L("tpl_scores")}:[/b] ${scored.map(c => `${c.n} ${fmt(c.v)}`).join(" · ")}`);
+    infos.forEach(c => P.push(`${c.e} [b]${c.n}:[/b] ${c.txt.trim()}`));
+    if(s.likeIf.trim()) P.push(`🎯 [b]${L("tpl_forfans")}:[/b] ${s.likeIf.trim()}`);
+    secList(s).forEach(x => P.push(`${x.e} [b]${x.title.trim() || t("sec_new")}:[/b] ${x.body.trim()}`.trim()));
+    if(s.verdict.trim()){ P.push(""); P.push(s.verdict.trim()); }
+    if(s.tip.trim()){ P.push(""); P.push(`💡 ${s.tip.trim()}`); }
+    const tail = [recoShort(s), s.hours.trim() ? `${s.hours.trim()} ${L("tpl_hours")}` : ""].filter(Boolean).join(" · ");
+    if(tail){ P.push(""); P.push(`[b]${tail}[/b]`); }
+    return P.join("\n").replace(/\n{3,}/g, "\n\n");
   },
   clasico(s, final){
-    const L = [];
-    L.push(`[h1]Final Score: [b]${final}/100[/b][/h1]`);
-    if(s.tagline.trim()){ L.push(""); L.push(`[i]«${s.tagline.trim()}»[/i]`); }
-    if(s.verdict.trim()){ L.push(""); L.push(s.verdict.trim()); }
-    if(s.tip.trim()){ L.push(""); L.push(`💡 ${s.tip.trim()}`); }
+    const P = [];
+    P.push(`[h1]Final Score: [b]${final}/100[/b][/h1]`);
+    if(s.tagline.trim()){ P.push(""); P.push(`[i]«${s.tagline.trim()}»[/i]`); }
+    if(s.verdict.trim()){ P.push(""); P.push(s.verdict.trim()); }
+    if(s.tip.trim()){ P.push(""); P.push(`💡 ${s.tip.trim()}`); }
+    secList(s).forEach(x => {
+      P.push(""); P.push(`[h2]${x.title.trim() || t("sec_new")}[/h2]`);
+      if(x.body.trim()) P.push(x.body.trim());
+    });
     const scored = s.scores.filter(c => c.mode !== "info");
     const infos = s.scores.filter(c => c.mode === "info" && c.txt.trim());
     if(scored.length || infos.length){
-      L.push(""); L.push("[h2]Score Breakdown[/h2]");
-      scored.forEach(c => L.push(`[b]${c.n}:[/b] ${fmt(c.v)}/10`));
-      infos.forEach(c => L.push(`[b]${c.n}:[/b] ${c.txt.trim()}`));
+      P.push(""); P.push("[h2]Score Breakdown[/h2]");
+      scored.forEach(c => P.push(`[b]${c.n}:[/b] ${fmt(c.v)}/10`));
+      infos.forEach(c => P.push(`[b]${c.n}:[/b] ${c.txt.trim()}`));
     }
     const rs = recoShort(s);
-    if(rs){ L.push(""); L.push(rs); }
-    return L.join("\n").replace(/\n{3,}/g, "\n\n");
+    if(rs){ P.push(""); P.push(rs); }
+    return P.join("\n").replace(/\n{3,}/g, "\n\n");
   },
 };
 
@@ -813,6 +1258,51 @@ function setSliderFill(r, v){
   r.style.setProperty("--c", c);
 }
 
+/* ---------- arrastrar para reordenar ---------- */
+const IC_GRIP = '<svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg>';
+/* mueve arr[from] para que quede antes del índice `to` (en coordenadas originales) */
+function moveItem(arr, from, to){
+  if(from === to || from === to - 1) return false;
+  const [it] = arr.splice(from, 1);
+  if(from < to) to -= 1;
+  arr.splice(to, 0, it);
+  return true;
+}
+let dragCtx = null;
+function wireDrag(row, handle, i, listId, arrGet, rerender){
+  // solo se puede arrastrar agarrando la manija (así los sliders e inputs siguen funcionando)
+  handle.addEventListener("mousedown", () => { row.draggable = true; });
+  handle.addEventListener("mouseup", () => { row.draggable = false; });
+  row.addEventListener("dragstart", e => {
+    if(!row.draggable){ e.preventDefault(); return; }
+    dragCtx = {list: listId, from: i};
+    row.classList.add("dragging");
+    e.dataTransfer.effectAllowed = "move";
+    try{ e.dataTransfer.setData("text/plain", String(i)); }catch(_){}
+  });
+  row.addEventListener("dragend", () => {
+    row.draggable = false; row.classList.remove("dragging");
+    document.querySelectorAll(".over-top,.over-bot").forEach(x => x.classList.remove("over-top","over-bot"));
+    dragCtx = null;
+  });
+  const half = e => { const r = row.getBoundingClientRect(); return (e.clientY - r.top) > r.height / 2; };
+  row.addEventListener("dragover", e => {
+    if(!dragCtx || dragCtx.list !== listId) return;
+    e.preventDefault(); e.dataTransfer.dropEffect = "move";
+    const below = half(e);
+    row.classList.toggle("over-top", !below); row.classList.toggle("over-bot", below);
+  });
+  row.addEventListener("dragleave", () => { row.classList.remove("over-top","over-bot"); });
+  row.addEventListener("drop", e => {
+    if(!dragCtx || dragCtx.list !== listId) return;
+    e.preventDefault();
+    const to = half(e) ? i + 1 : i;
+    const from = dragCtx.from;
+    row.classList.remove("over-top","over-bot");
+    if(moveItem(arrGet(), from, to)){ rerender(); update(); }
+  });
+}
+
 function update(){
   const final = computeFinal(state);
   $("#finalScore").textContent = final;
@@ -822,6 +1312,15 @@ function update(){
     chip.classList.remove("pop"); void chip.offsetWidth; chip.classList.add("pop");
   }
   prevFinal = final;
+  const arc = $("#gaugeArc");
+  if(arc){
+    const C = 2 * Math.PI * 15.5;
+    const col = `hsl(${Math.round(clamp(final,0,100) * 1.2)} 78% 56%)`;
+    arc.style.strokeDasharray = C.toFixed(2);
+    arc.style.strokeDashoffset = (C * (1 - clamp(final,0,100)/100)).toFixed(2);
+    arc.style.stroke = col;
+    $("#finalScore").style.color = col;
+  }
 
   const bb = TEMPLATES[state.template](state, final);
   $("#bbOut").value = bb;
@@ -831,6 +1330,9 @@ function update(){
   const loc = t("locale");
   cc.textContent = bb.length.toLocaleString(loc) + " / " + (8000).toLocaleString(loc);
   cc.classList.toggle("over", bb.length > 8000);
+
+  const mp = $("#meterPrev");
+  if(mp) mp.textContent = state.meter === "none" ? "8.5/10" : meterStr(8.5, state.meter);
 
   // marco de la vista previa
   const isNo = state.reco === "no";
@@ -851,29 +1353,102 @@ function update(){
   draftTimer = setTimeout(() => lsSet(LS_DRAFT, state), 350);
 }
 
+/* ---------- sets por tipo de juego ---------- */
+function buildPresetSel(){
+  const sel = $("#f_preset");
+  sel.innerHTML = "";
+  sel.add(new Option(t("preset_custom"), ""));
+  PRESETS.forEach(p => sel.add(new Option(t("preset_" + p.id), p.id)));
+  sel.value = state.preset || "";
+}
+function renderPresetDesc(){
+  const el = $("#presetDesc");
+  if(!el) return;
+  const scored = state.scores.filter(c => c.mode !== "info");
+  const more = scored.filter(c => c.w > 1).sort((a,b) => b.w - a.w).map(c => `${c.n} ${fmtW(c.w)}`);
+  const less = scored.filter(c => c.w < 1).map(c => `${c.n} ${fmtW(c.w)}`);
+  if(!more.length && !less.length){ el.textContent = t("preset_even"); return; }
+  const parts = [];
+  if(more.length) parts.push(`${t("preset_weighs")} ${more.join(" · ")}`);
+  if(less.length) parts.push(`${t("preset_less")} ${less.join(" · ")}`);
+  el.textContent = parts.join("  —  ");
+}
+function syncPresetSel(){
+  const sel = $("#f_preset");
+  if(sel) sel.value = state.preset || "";
+  renderPresetDesc();
+}
+function markCustom(){
+  if(state.preset !== ""){ state.preset = ""; }
+  syncPresetSel();
+}
+function applyPreset(id){
+  const p = PRESETS.find(x => x.id === id);
+  if(!p) return;
+  // conserva la nota que ya tenía cada categoría si sigue en el set nuevo
+  const byName = {};
+  state.scores.forEach(c => { byName[c.n] = c; });
+  state.scores = p.cats.map(x => {
+    const name = t(x.k), prev = byName[name];
+    return {e: CAT_EMOJI[x.k] || "⭐", n: name, v: prev ? prev.v : 8, w: x.w, mode: x.mode, txt: prev ? prev.txt : ""};
+  });
+  state.preset = id;
+  renderScores(); syncPresetSel(); update();
+  toast(t("preset_applied").replace("{x}", t("preset_" + id)));
+}
+
 function renderScores(){
   const box = $("#scoreRows");
   box.innerHTML = "";
+  // nombre → clave, para mostrar la ayuda de las categorías conocidas
+  const revCat = {};
+  ALL_CAT_KEYS.forEach(k => { revCat[t(k)] = k; });
+  const grip = `<span class="grip" title="${t("grip_title")}">${IC_GRIP}</span>`;
   state.scores.forEach((c, i) => {
     const row = document.createElement("div");
     row.className = "srow";
     const isInfo = c.mode === "info";
     row.innerHTML = isInfo ? `
+      ${grip}
       <input class="s-e" maxlength="4">
       <input class="s-n">
+      <span class="tip" hidden>i</span>
       <input class="s-txt" placeholder="${t("ph_info")}">
       <button class="s-t info">${t("tog_info")}</button>
       <button class="s-x">${IC_X}</button>` : `
+      ${grip}
       <input class="s-e" maxlength="4">
       <input class="s-n">
-      <input class="s-r" type="range" min="0" max="10" step="0.5">
+      <span class="tip" hidden>i</span>
+      <input class="s-r" type="range" min="0" max="10" step="0.25">
       <span class="s-v"></span>
+      <button class="s-w" title="${t("w_title")}"></button>
       <button class="s-t">${t("tog_score")}</button>
       <button class="s-x">${IC_X}</button>`;
-    const e = row.querySelector(".s-e"), n = row.querySelector(".s-n");
+    const e = row.querySelector(".s-e"), n = row.querySelector(".s-n"), tip = row.querySelector(".tip");
     e.value = c.e; n.value = c.n;
+    const setTip = () => {
+      const key = revCat[n.value.trim()];
+      const dk = key ? "catdesc_" + key.replace(/^cat_/, "") : "";
+      const d = dk ? t(dk) : "";
+      const ok = !!d && d !== dk;
+      tip.hidden = !ok;
+      if(ok){ tip.dataset.tip = d; n.title = d; } else { n.title = ""; }
+    };
+    setTip();
     e.addEventListener("input", () => { c.e = e.value; update(); });
-    n.addEventListener("input", () => { c.n = n.value; update(); });
+    n.addEventListener("input", () => { c.n = n.value; setTip(); markCustom(); update(); });
+    wireDrag(row, row.querySelector(".grip"), i, "scores", () => state.scores, renderScores);
+    const wb = row.querySelector(".s-w");
+    if(wb){
+      const paintW = () => { wb.textContent = fmtW(c.w); wb.classList.toggle("hi", c.w > 1); wb.classList.toggle("lo", c.w < 1); };
+      paintW();
+      wb.addEventListener("click", () => {
+        const idx = WEIGHT_STEPS.indexOf(c.w);
+        c.w = WEIGHT_STEPS[(idx + 1) % WEIGHT_STEPS.length];
+        paintW(); markCustom(); update();
+      });
+    }
     if(isInfo){
       const txtInp = row.querySelector(".s-txt");
       txtInp.value = c.txt;
@@ -892,10 +1467,10 @@ function renderScores(){
     }
     row.querySelector(".s-t").addEventListener("click", () => {
       c.mode = isInfo ? "score" : "info";
-      renderScores(); update();
+      markCustom(); renderScores(); update();
     });
     row.querySelector(".s-x").addEventListener("click", () => {
-      state.scores.splice(i, 1); renderScores(); update();
+      state.scores.splice(i, 1); markCustom(); renderScores(); update();
     });
     box.appendChild(row);
   });
@@ -930,12 +1505,86 @@ function addListRow(kind){
   update();
 }
 
+/* ---------- secciones de texto libre ---------- */
+const IC_UPARR = '<svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+const IC_DNARR = '<svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>';
+function renderSections(){
+  const box = $("#secRows");
+  box.innerHTML = "";
+  state.sections.forEach((x, i) => {
+    const row = document.createElement("div");
+    row.className = "secrow";
+    row.innerHTML = `
+      <div class="sec-head">
+        <span class="grip" title="${t("grip_title")}">${IC_GRIP}</span>
+        <input class="sec-e" maxlength="4">
+        <input class="sec-t" placeholder="${t("ph_sec_title")}">
+        <button class="s-x sec-up" title="${t("sec_up")}">${IC_UPARR}</button>
+        <button class="s-x sec-dn" title="${t("sec_down")}">${IC_DNARR}</button>
+        <button class="s-x sec-rm">${IC_X}</button>
+      </div>
+      <textarea class="sec-b" rows="3" placeholder="${t("ph_sec_body")}"></textarea>`;
+    const em = row.querySelector(".sec-e"), ti = row.querySelector(".sec-t"), bd = row.querySelector(".sec-b");
+    em.value = x.e; ti.value = x.title; bd.value = x.body;
+    em.addEventListener("input", () => { x.e = em.value; update(); });
+    ti.addEventListener("input", () => { x.title = ti.value; update(); });
+    bd.addEventListener("input", () => { x.body = bd.value; update(); });
+    row.querySelector(".sec-up").addEventListener("click", () => {
+      if(i > 0){ const a = state.sections; [a[i-1], a[i]] = [a[i], a[i-1]]; renderSections(); update(); }
+    });
+    row.querySelector(".sec-dn").addEventListener("click", () => {
+      const a = state.sections;
+      if(i < a.length - 1){ [a[i+1], a[i]] = [a[i], a[i+1]]; renderSections(); update(); }
+    });
+    row.querySelector(".sec-rm").addEventListener("click", () => {
+      state.sections.splice(i, 1); renderSections(); update();
+    });
+    wireDrag(row, row.querySelector(".grip"), i, "sections", () => state.sections, renderSections);
+    box.appendChild(row);
+  });
+}
+function buildAddSec(){
+  const sel = $("#addSecSel");
+  sel.innerHTML = "";
+  sel.add(new Option(t("addsec_default"), ""));
+  MENU_SECS.forEach(s => sel.add(new Option(`${s.e} ${t(s.k)}`, `${s.e}|${s.k}`)));
+  sel.add(new Option("✏️ " + t("addsec_custom"), "📝|__custom__"));
+}
+
+/* ---------- textos personalizables de la reseña ---------- */
+function renderLabels(){
+  const box = $("#labelRows");
+  box.innerHTML = "";
+  LABEL_KEYS.forEach(({k, d}) => {
+    const lab = document.createElement("label");
+    lab.className = "lbl-row";
+    lab.innerHTML = `<span></span><input>`;
+    lab.querySelector("span").textContent = t(d);
+    const inp = lab.querySelector("input");
+    inp.placeholder = t(k);
+    inp.value = state.labels[k] || "";
+    inp.addEventListener("input", () => {
+      if(inp.value.trim()) state.labels[k] = inp.value;
+      else delete state.labels[k];
+      update();
+    });
+    box.appendChild(lab);
+  });
+}
+
 /* ---------- idioma: textos estáticos ---------- */
 function buildAddCat(){
   const sel = $("#addCatSel");
   sel.innerHTML = "";
   sel.add(new Option(t("addcat_default"), ""));
-  MENU_CATS.forEach(c => sel.add(new Option(`${c.e} ${t(c.k)}`, `${c.e}|${c.k}|${c.mode}`)));
+  CAT_GROUPS.forEach(g => {
+    const items = MENU_CATS.filter(c => c.g === g);
+    if(!items.length) return;
+    const og = document.createElement("optgroup");
+    og.label = t(g);
+    items.forEach(c => og.appendChild(new Option(`${c.e} ${t(c.k)}`, `${c.e}|${c.k}|${c.mode}`)));
+    sel.appendChild(og);
+  });
   sel.add(new Option("✏️ " + t("addcat_custom"), "⭐|__custom__|score"));
 }
 function buildSelect(id, opts){
@@ -944,11 +1593,10 @@ function buildSelect(id, opts){
   opts.forEach(([v, label]) => sel.add(new Option(label, v)));
   sel.value = cur;
 }
+const METER_SAMPLE = {bars:"▰▰▱", blocks:"██░", fine:"██▌░", squares:"■■□", diamonds:"◆◆◇",
+  dots:"●●○", stars:"★★☆", hearts:"♥♥♡", percent:"85%", none:"8.5/10"};
 function buildMeter(){
-  buildSelect("#f_meter", [
-    ["bars", t("meter_bars") + " ▰▰▱"], ["stars", t("meter_stars") + " ★★☆"],
-    ["dots", t("meter_dots") + " ●●○"], ["none", t("meter_none")],
-  ]);
+  buildSelect("#f_meter", METERS.map(m => [m.id, `${t(m.k)}  ${METER_SAMPLE[m.id] || ""}`.trim()]));
 }
 function buildReco(){
   buildSelect("#f_reco", [
@@ -961,7 +1609,7 @@ function applyStatic(){
   document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
   document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
   document.querySelectorAll("[data-i18n-title]").forEach(el => { el.title = t(el.dataset.i18nTitle); });
-  buildAddCat(); buildMeter(); buildReco();
+  buildAddCat(); buildMeter(); buildReco(); buildAddSec(); buildPresetSel();
   document.querySelectorAll("#langSw button").forEach(b => b.classList.toggle("active", b.dataset.l === lang));
 }
 function setLang(l){
@@ -969,19 +1617,20 @@ function setLang(l){
   if(l === lang) return;
   // traducir nombres de categorías que sean términos por defecto conocidos (deja intactos los personalizados)
   const oldDict = I18N[lang];
-  const rev = {};
+  const rev = {}, revSec = {};
   ALL_CAT_KEYS.forEach(k => { rev[oldDict[k]] = k; });
+  ALL_SEC_KEYS.forEach(k => { revSec[oldDict[k]] = k; });
   lang = l; lsSet(LS_LANG, lang);
   state.scores.forEach(c => { if(rev[c.n] !== undefined) c.n = t(rev[c.n]); });
+  state.sections.forEach(x => { if(revSec[x.title] !== undefined) x.title = t(revSec[x.title]); });
   applyStatic();
-  renderScores(); renderList("pros"); renderList("cons");
+  renderScores(); syncPresetSel(); renderList("pros"); renderList("cons"); renderSections(); renderLabels();
   $("#pillDesc").textContent = tdesc(state.template);
   update();
 }
 
 function renderAll(){
   applyStatic();
-  $("#f_game").value = state.game;
   $("#f_hours").value = state.hours;
   $("#f_tagline").value = state.tagline;
   $("#f_verdict").value = state.verdict;
@@ -997,8 +1646,11 @@ function renderAll(){
   document.querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p.dataset.t === state.template));
   $("#pillDesc").textContent = tdesc(state.template);
   renderScores();
+  syncPresetSel();
   renderList("pros");
   renderList("cons");
+  renderSections();
+  renderLabels();
   updateHistBadge();
   update();
 }
@@ -1011,7 +1663,6 @@ $("#langSw").addEventListener("click", ev => {
 function bind(id, key){
   $(id).addEventListener("input", () => { state[key] = $(id).value; update(); });
 }
-bind("#f_game", "game");
 bind("#f_hours", "hours");
 bind("#f_tagline", "tagline");
 bind("#f_verdict", "verdict");
@@ -1036,9 +1687,9 @@ $("#addCatSel").addEventListener("change", () => {
   if(!v) return;
   const [e, key, mode] = v.split("|");
   const isCustom = key === "__custom__";
-  state.scores.push({e, n: isCustom ? t("cat_new") : t(key), v:7, mode: mode === "info" ? "info" : "score", txt:""});
+  state.scores.push({e, n: isCustom ? t("cat_new") : t(key), v:7, w:1, mode: mode === "info" ? "info" : "score", txt:""});
   $("#addCatSel").value = "";
-  renderScores(); update();
+  markCustom(); renderScores(); update();
   if(isCustom){
     const names = document.querySelectorAll("#scoreRows .s-n");
     const last = names[names.length - 1];
@@ -1047,10 +1698,37 @@ $("#addCatSel").addEventListener("change", () => {
 });
 $("#btnResetCat").addEventListener("click", () => {
   state.scores = DEFAULT_SCORES();
-  renderScores(); update();
+  state.preset = "balanced";
+  renderScores(); syncPresetSel(); update();
+});
+$("#f_preset").addEventListener("change", () => {
+  const v = $("#f_preset").value;
+  if(v) applyPreset(v);
+  else { state.preset = ""; renderPresetDesc(); update(); }
 });
 $("#btnAddPro").addEventListener("click", () => addListRow("pros"));
 $("#btnAddCon").addEventListener("click", () => addListRow("cons"));
+
+$("#addSecSel").addEventListener("change", () => {
+  const v = $("#addSecSel").value;
+  if(!v) return;
+  const [e, key] = v.split("|");
+  const isCustom = key === "__custom__";
+  state.sections.push({e, title: isCustom ? "" : t(key), body:""});
+  $("#addSecSel").value = "";
+  renderSections(); update();
+  const rows = document.querySelectorAll("#secRows .secrow");
+  const last = rows[rows.length - 1];
+  if(last){
+    const f = isCustom ? last.querySelector(".sec-t") : last.querySelector(".sec-b");
+    if(f) f.focus();
+  }
+});
+$("#btnResetLabels").addEventListener("click", () => {
+  state.labels = {};
+  renderLabels(); update();
+  toast(t("t_labels_reset"));
+});
 
 $("#pills").addEventListener("click", ev => {
   const p = ev.target.closest(".pill");
@@ -1098,7 +1776,13 @@ $("#btnCopy").addEventListener("click", () => {
 function updateHistBadge(){ $("#histBadge").textContent = loadAll().length; }
 
 $("#btnSave").addEventListener("click", () => {
-  if(!state.game.trim()){ toast(t("t_needname")); $("#f_game").focus(); return; }
+  if(!state.game.trim()){
+    // el nombre solo sirve para encontrarla en el historial; se pide una vez, al guardar
+    const sug = state.tagline.trim().slice(0, 40);
+    const name = prompt(t("save_name_prompt"), sug);
+    if(name === null) return; // canceló
+    state.game = name.trim() || t("hist_untitled").replace("{d}", new Date().toLocaleDateString(t("locale")));
+  }
   const all = loadAll();
   if(!state.draftId) state.draftId = uid();
   const snap = {id: state.draftId, savedAt: Date.now(), state: JSON.parse(JSON.stringify(state))};
