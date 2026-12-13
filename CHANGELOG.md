@@ -1,5 +1,16 @@
 # CHANGELOG — Generador de Reseñas
 
+## Diciembre 2026 — buscador de categorías, Acción y sigilo, 007 y comparar
+
+- **Añadir categoría** ahora es un botón con buscador (busca por nombre y por la ayuda ⓘ, así «bugs» encuentra Estabilidad).
+  Marca las que ya están en la reseña y, al agregar una, la muestra con un destello.
+- Set de fábrica nuevo: **Acción y sigilo / espionaje** (007 First Light, Hitman, Dishonored, MGS V).
+- **Plantilla para 007 First Light** en `plantillas/007-first-light.json`: Historial → Importar. Suma el set «007 First Light»
+  a Mis sets (Gameplay dividido en sigilo, tiroteos, cuerpo a cuerpo, gadgets y persecuciones; Bond, secundarios y villanos;
+  Espíritu Bond como categoría propia) y la categoría «Espíritu Bond» a Mis categorías.
+- Botón **⚖️ Comparar** junto a Copiar: copia la reseña y abre la página «Mis reseñas de Steam», donde se pega en «Mi borrador»
+  y se compara categoría por categoría con cualquier reseña publicada.
+
 ## Diciembre 2026 — subcategorías desde el catálogo y pesos finos
 
 - **Agregar subcategoría** (botón «+ Subcategoría» o menú ⋯) abre un buscador en vez de crear una «Parte N» vacía:

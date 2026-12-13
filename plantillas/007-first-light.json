@@ -1,0 +1,204 @@
+{
+  "app": "generador-resenas-steam",
+  "version": 2,
+  "exportedAt": "2026-12-13T00:00:00.000Z",
+  "reviews": [],
+  "library": {
+    "mycats": [
+      {
+        "id": "mc_007_bond",
+        "name": "Espíritu Bond",
+        "e": "🍸",
+        "mode": "score",
+        "help": "Cuánto se siente 007: elegancia, humor seco, la música, los gadgets, el casino, el smoking. Si un fan de las películas lo reconoce."
+      }
+    ],
+    "mysets": [
+      {
+        "id": "set_007_first_light",
+        "name": "007 First Light",
+        "cats": [
+          {
+            "e": "🎮",
+            "n": "Gameplay",
+            "w": 2.5,
+            "mode": "score",
+            "help": "",
+            "subs": [
+              {
+                "label": "Sigilo",
+                "emoji": "🥷",
+                "w": 1.5
+              },
+              {
+                "label": "Tiroteos",
+                "emoji": "🔫",
+                "w": 1
+              },
+              {
+                "label": "Cuerpo a cuerpo",
+                "emoji": "👊",
+                "w": 0.75
+              },
+              {
+                "label": "Gadgets",
+                "emoji": "🧰",
+                "w": 1.25
+              },
+              {
+                "label": "Persecuciones y manejo",
+                "emoji": "🚗",
+                "w": 0.75
+              }
+            ]
+          },
+          {
+            "e": "🏗️",
+            "n": "Diseño de niveles",
+            "w": 2.25,
+            "mode": "score",
+            "help": "Si cada misión te deja resolverla de varias formas, como en Hitman: rutas, disfraces, conversaciones, oportunidades para improvisar.",
+            "subs": []
+          },
+          {
+            "e": "📖",
+            "n": "Historia",
+            "w": 2,
+            "mode": "score",
+            "help": "",
+            "subs": [
+              {
+                "label": "Inicio",
+                "emoji": "🌅",
+                "w": 1
+              },
+              {
+                "label": "Desarrollo",
+                "emoji": "📈",
+                "w": 1
+              },
+              {
+                "label": "Final",
+                "emoji": "🏁",
+                "w": 1
+              }
+            ]
+          },
+          {
+            "e": "👤",
+            "n": "Personajes",
+            "w": 1.75,
+            "mode": "score",
+            "help": "",
+            "subs": [
+              {
+                "label": "Bond",
+                "emoji": "🕴️",
+                "w": 1.5
+              },
+              {
+                "label": "Secundarios (M, Q, Moneypenny)",
+                "emoji": "👥",
+                "w": 1
+              },
+              {
+                "label": "Villanos",
+                "emoji": "😈",
+                "w": 1.25
+              }
+            ]
+          },
+          {
+            "e": "🎬",
+            "n": "Cinemáticas",
+            "w": 1.5,
+            "mode": "score",
+            "help": "Las escenas y los set pieces: persecuciones, explosiones, la secuencia de títulos. Si se siente una película.",
+            "subs": []
+          },
+          {
+            "e": "🍸",
+            "n": "Espíritu Bond",
+            "w": 1.25,
+            "mode": "score",
+            "help": "Cuánto se siente 007: elegancia, humor seco, la música, los gadgets, el casino, el smoking. Si un fan de las películas lo reconoce.",
+            "subs": []
+          },
+          {
+            "e": "🤖",
+            "n": "IA enemiga",
+            "w": 1,
+            "mode": "score",
+            "help": "",
+            "subs": []
+          },
+          {
+            "e": "🖥️",
+            "n": "Gráficos",
+            "w": 1,
+            "mode": "score",
+            "help": "",
+            "subs": []
+          },
+          {
+            "e": "🎵",
+            "n": "Sonido y música",
+            "w": 1,
+            "mode": "score",
+            "help": "",
+            "subs": [
+              {
+                "label": "Música",
+                "emoji": "🎵",
+                "w": 1
+              },
+              {
+                "label": "Efectos",
+                "emoji": "💥",
+                "w": 0.75
+              },
+              {
+                "label": "Doblaje",
+                "emoji": "🎙️",
+                "w": 1
+              }
+            ]
+          },
+          {
+            "e": "⚙️",
+            "n": "Rendimiento",
+            "w": 1,
+            "mode": "score",
+            "help": "",
+            "subs": []
+          },
+          {
+            "e": "🔁",
+            "n": "Rejugabilidad",
+            "w": 0.75,
+            "mode": "score",
+            "help": "",
+            "subs": []
+          },
+          {
+            "e": "🧠",
+            "n": "Dificultad",
+            "w": 1,
+            "mode": "info",
+            "help": "",
+            "subs": []
+          },
+          {
+            "e": "⏳",
+            "n": "Duración",
+            "w": 1,
+            "mode": "info",
+            "help": "",
+            "subs": []
+          }
+        ]
+      }
+    ],
+    "subtpl": {}
+  }
+}
