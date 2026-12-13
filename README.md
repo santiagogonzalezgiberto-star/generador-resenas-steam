@@ -11,12 +11,18 @@ Una app web local, en un solo archivo HTML, para escribir reseñas de Steam con 
 - **Bilingüe:** interfaz y reseñas en **español o inglés**, con un toggle ES/EN.
 - **4 plantillas** con distinta personalidad: Deluxe, Ficha, Minimalista y Clásico.
 - **Puntajes con sliders** de 0,25 en 0,25, con promedio **ponderado** a una nota sobre 100.
-- **Sets por tipo de juego** (roguelike, souls-like, terror, RPG narrativo, estrategia, deckbuilder y 13 más): cada uno elige qué categorías entran y cuánto pesa cada una, porque la esencia de un juego no siempre está en los gráficos. El peso de cada categoría también se ajusta a mano (×0,5 a ×3).
-- Más de 40 **categorías** agrupadas por tema, con una ayuda ⓘ que explica qué mide cada una, en dos modos: **nota** (suma al promedio) o **info** (dato con texto libre, no suma). Se reordenan arrastrándolas.
+- **Subcategorías**: dividí cualquier categoría en partes con su propio slider (ej. Historia → Inicio, Desarrollo, Final). La nota de la categoría es el promedio de las partes, o la pisás a mano.
+- **Sets por tipo de juego** (decisiones / película interactiva, survival horror, souls-like, roguelike, friendslop y 18 más, ordenados por familias y con juegos de ejemplo): cada uno elige qué categorías entran y cuánto pesa cada una, porque la esencia de un juego no siempre está en los gráficos. El peso de cada categoría también se ajusta a mano (×0 a ×3; con ×0 se muestra pero no cuenta).
+- **Categorías propias y Mis sets**: creá tus categorías (nombre, emoji y ayuda) y guardá tu configuración entera como set para reusarla.
+- **4 temas de color** (Steam, Carmesí, Esmeralda y Ámbar), nota final grande y animada, y diseño pensado también para el celular.
+- Casi 80 **categorías** agrupadas por tema, con una ayuda ⓘ que explica qué mide cada una, en dos modos: **nota** (suma al promedio) o **info** (dato con texto libre, no suma). Se reordenan arrastrándolas.
+- **No aplica (N/A)**: un botón por categoría la saca de la reseña y del promedio sin borrarla.
 - **10 estilos** para mostrar los puntajes: barras, bloques, barra fina, cuadrados, diamantes, puntos, estrellas, corazones, porcentaje o sólo números.
-- **Secciones extra** de texto libre (resumen de la historia, para quién es, rendimiento…) que podés reordenar.
-- **Textos personalizables**: renombrá cada sección de la reseña a tu gusto.
-- **Pros y contras**, frase de apertura, veredicto, consejo y recomendación.
+- **Secciones extra** de texto libre (resumen de la historia, para quién es, rendimiento…) que podés reordenar y marcar como **spoiler**.
+- **Textos personalizables**: renombrá cada sección de la reseña a tu gusto, y agregá una firma.
+- **Opciones de formato** para que luzca en Steam: desglose en **tabla**, nota en palabras («Muy bueno»), recomendación en grande arriba y separadores decorativos.
+- **Copiar sin formato** para pegar la reseña fuera de Steam, y **«Usar de base»** en el historial para reutilizar la estructura de una reseña en otro juego.
+- **Pros y contras**, frase de apertura, opinión, consejo y recomendación (✅ / 🟡 / ❌ con tus propias palabras).
 - **Vista previa en vivo** de cómo se va a ver la reseña en Steam.
 - **Historial** de reseñas guardadas, con exportar / importar como backup `.json`.
 - Contador de caracteres con el límite de 8.000 de Steam.
