@@ -490,6 +490,9 @@ body.sorting{user-select:none; -webkit-user-select:none; cursor:grabbing}
 .sp-g{font-family:var(--font-d); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--tx-3); font-weight:700; margin:8px 6px 3px}
 .sp-list .mi-ic{font-size:15px; color:inherit}
 .sp-x{margin-left:auto; font-family:var(--font-d); font-weight:700; font-size:12px; color:var(--tx-2)}
+.sp-dim .mi-tx{opacity:.55}
+.sgroup.flash{animation:flash 1.2s var(--ease)}
+@keyframes flash{0%,40%{background:rgb(var(--acc-rgb) / .22)}100%{background:transparent}}
 .sp-none{font-size:12.5px; color:var(--tx-3); padding:10px 8px}
 
 /* ---------------- lo mejor / lo peor, textos ---------------- */
@@ -791,7 +794,8 @@ dialog::backdrop{background:rgb(var(--bg-rgb) / .72); backdrop-filter:blur(4px)}
       </div>
       <div id="scoreRows"></div>
       <div class="row-btns">
-        <select id="addCatSel">
+        <button class="btn sm" id="btnAddCat" type="button"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-i18n="addcat_btn">Añadir categoría</span></button>
+        <select id="addCatSel" hidden>
           <option value="">＋ Añadir categoría…</option>
           <option value="🎨|Dirección de arte">🎨 Dirección de arte</option>
           <option value="🌌|Inmersión">🌌 Inmersión</option>
@@ -934,6 +938,7 @@ dialog::backdrop{background:rgb(var(--bg-rgb) / .72); backdrop-filter:blur(4px)}
       <div class="card-t bb-t"><span class="badge"><svg class="ic" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span><span data-i18n="t_bbcode">BBCode listo para pegar</span>
         <span class="cc" id="charCount">0 / 8.000</span>
         <button class="btn sm ghost" id="btnCopyPlain" data-i18n-title="copy_plain_title" title="Copiar como texto plano, sin etiquetas BBCode"><span data-i18n="b_copy_plain">Sin formato</span></button>
+        <button class="btn sm ghost" id="btnCompare" data-i18n-title="cmp_title" title="Copia la reseña y abre tu página de reseñas para compararla con otra"><span data-i18n="b_compare">⚖️ Comparar</span></button>
         <button class="btn primary sm" id="btnCopy"><svg class="ic" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span data-i18n="b_copy">Copiar</span></button>
       </div>
       <textarea id="bbOut" readonly spellcheck="false"></textarea>
@@ -1067,6 +1072,9 @@ const I18N = {
     m_more:"Más opciones", m_toinfo:"Pasar a dato (INFO, no suma)", m_toscore:"Pasar a nota (suma al promedio)",
     m_delete:"Borrar categoría", m_up:"Subir", m_down:"Bajar",
     o_showsubs:"Mostrar subcategorías",
+    b_compare:"⚖️ Comparar", cmp_title:"Copia la reseña y abre tu página de reseñas para compararla con otra",
+    t_cmp_copied:"Copiada. En la página elegí «Mi borrador» y pegala.",
+    addcat_btn:"Añadir categoría", cp_in:"ya está",
     addcat_create:"Crear categoría propia…", addcat_manage:"Administrar mis categorías…", g_mine:"★ Mis categorías",
     dc_title_new:"Nueva categoría", dc_title_edit:"Editar categoría", dc_title_lib:"Editar «{x}»",
     dc_name:"Nombre", dc_ph_name:"Ej.: Jefes finales", dc_emoji:"Emoji", dc_emoji_hint:"Elegí uno o escribí / pegá el que quieras",
@@ -1125,7 +1133,7 @@ const I18N = {
     save_name_prompt:"Nombre para identificar esta reseña en el historial (podés dejarlo vacío):",
     hist_untitled:"Reseña del {d}",
     preset_balanced:"Equilibrado (todo pesa igual)", preset_roguelike:"Roguelike / Roguelite", preset_rpg_story:"RPG narrativo",
-    preset_soulslike:"Souls-like", preset_metroidvania:"Metroidvania",
+    preset_soulslike:"Souls-like", preset_metroidvania:"Metroidvania", preset_stealth_action:"Acción y sigilo / espionaje",
     preset_platformer:"Plataformas", preset_puzzle:"Puzzle", preset_horror:"Terror atmosférico / psicológico", preset_open_world:"Mundo abierto",
     preset_strategy:"Estrategia", preset_sim:"Simulación / gestión", preset_sandbox:"Sandbox / survival",
     preset_rhythm:"Ritmo / música", 
@@ -1331,6 +1339,9 @@ const I18N = {
     m_more:"More options", m_toinfo:"Turn into a fact (INFO, not counted)", m_toscore:"Turn into a score (counts toward the average)",
     m_delete:"Delete category", m_up:"Move up", m_down:"Move down",
     o_showsubs:"Show subcategories",
+    b_compare:"⚖️ Compare", cmp_title:"Copies the review and opens your reviews page to compare it with another one",
+    t_cmp_copied:"Copied. On the page pick «My draft» and paste it.",
+    addcat_btn:"Add category", cp_in:"already in",
     addcat_create:"Create my own category…", addcat_manage:"Manage my categories…", g_mine:"★ My categories",
     dc_title_new:"New category", dc_title_edit:"Edit category", dc_title_lib:"Edit «{x}»",
     dc_name:"Name", dc_ph_name:"E.g. Final bosses", dc_emoji:"Emoji", dc_emoji_hint:"Pick one or type / paste any you like",
@@ -1389,7 +1400,7 @@ const I18N = {
     save_name_prompt:"Name to identify this review in the history (you can leave it empty):",
     hist_untitled:"Review from {d}",
     preset_balanced:"Balanced (everything weighs the same)", preset_roguelike:"Roguelike / Roguelite", preset_rpg_story:"Story-driven RPG",
-    preset_soulslike:"Souls-like", preset_metroidvania:"Metroidvania",
+    preset_soulslike:"Souls-like", preset_metroidvania:"Metroidvania", preset_stealth_action:"Stealth action / spy",
     preset_platformer:"Platformer", preset_puzzle:"Puzzle", preset_horror:"Atmospheric / psychological horror", preset_open_world:"Open world",
     preset_strategy:"Strategy", preset_sim:"Simulation / management", preset_sandbox:"Sandbox / survival",
     preset_rhythm:"Rhythm / music", 
@@ -1674,6 +1685,10 @@ const PRESETS = [
   {id:"hack_slash", fam:"pf_action", ex:"Darksiders, Devil May Cry 5, Metal Gear Rising, Space Marine 2",
     cats:[pc("cat_combat",3), pc("cat_enemies",2), pc("cat_boss",2.5), pc("cat_controls",2), pc("cat_pacing",2),
     pc("cat_progression",1.5), pc("cat_graphics",1.5), pc("cat_story",1), pc("cat_performance",1), pc("cat_difficulty",1,"info")]},
+  {id:"stealth_action", fam:"pf_action", ex:"007 First Light, Hitman, Dishonored, Metal Gear Solid V",
+    cats:[ps("cat_gameplay",2.5), pc("cat_stealth",2.5), pc("cat_level_design",2.5), ps("cat_story",2), pc("cat_characters",1.5),
+    pc("cat_cinematics",1.25), pc("cat_ai",1.25), pc("cat_graphics",1), pc("cat_sound",1), pc("cat_performance",1), pc("cat_replay",1),
+    pc("cat_difficulty",1,"info"), pc("cat_duration",1,"info")]},
   {id:"soulslike", fam:"pf_action", ex:"Sekiro, Dark Souls, Elden Ring",
     cats:[pc("cat_combat",3), pc("cat_boss",3), pc("cat_level_design",2.5), pc("cat_exploration",2), pc("cat_balance",2),
     pc("cat_atmosphere",2), pc("cat_worldbuilding",1.5), pc("cat_controls",1.5), pc("cat_art",1), pc("cat_sound",1), pc("cat_performance",1),
@@ -2621,40 +2636,25 @@ function openWeightPanel(anchor, name, get, set){
   r.focus({preventScroll: true});
 }
 /* panel para agregar una subcategoría: en blanco, mover una categoría de la reseña o elegir del catálogo */
-function openSubPicker(anchor, c, after){
+const normQ = x => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+/* panel con buscador: groups = [{label?, items:[{e, n, x?, act}]}] */
+function openPicker(anchor, title, groups){
   const el = document.createElement("div");
   el.className = "menu panel spanel";
   el.innerHTML = `<div class="pn-t"></div><input class="sp-q" type="search" placeholder="${t("sp_search")}" autocomplete="off"><div class="sp-list"></div>`;
-  el.querySelector(".pn-t").textContent = t("sp_title").replace("{x}", c.n);
+  el.querySelector(".pn-t").textContent = title;
   const list = el.querySelector(".sp-list"), q = el.querySelector(".sp-q");
-  const norm = x => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
-  const have = new Set(c.subs.map(x => norm(x.label)));
-  const groups = [];
-  groups.push({items: [{e: "✏️", n: t("sp_blank"), act: () => { addSub(c, {label: t("sub_part").replace("{n}", c.subs.length + 1)}); after(true); }}]});
-  const here = state.scores.filter(o => o !== c && o.mode !== "info" && !(o.subs && o.subs.length) && !have.has(norm(o.n)));
-  if(here.length) groups.push({label: t("sp_here"), items: here.map(o => ({e: o.e, n: o.n, x: fmt(o.v), act: () => {
-    state.scores.splice(state.scores.indexOf(o), 1);
-    addSub(c, {label: o.n, emoji: o.e, v: o.v});
-    markCustom(); toast(t("sp_moved").replace("{x}", o.n).replace("{y}", c.n), "ok"); after(false);
-  }}))});
-  const fromCat = (e, n) => ({e, n, act: () => { addSub(c, {label: n, emoji: e}); after(false); }});
-  const mine = loadMyCats().filter(x => x.mode !== "info" && !have.has(norm(x.name)));
-  if(mine.length) groups.push({label: t("g_mine"), items: mine.map(x => fromCat(x.e, x.name))});
-  CAT_GROUPS.filter(g => g !== "g_info").forEach(g => {
-    const items = MENU_CATS.filter(m => m.g === g && m.mode !== "info" && !have.has(norm(t(m.k))) && norm(t(m.k)) !== norm(c.n));
-    if(items.length) groups.push({label: t(g), items: items.map(m => fromCat(m.e, t(m.k)))});
-  });
   const paint = () => {
-    const f = norm(q.value);
+    const f = normQ(q.value);
     list.innerHTML = "";
     let any = false;
     groups.forEach(gr => {
-      const its = gr.items.filter(it => !f || norm(it.n).includes(f));
+      const its = gr.items.filter(it => !f || normQ(it.n).includes(f) || (it.k && normQ(it.k).includes(f)));
       if(!its.length) return;
       if(gr.label){ const h = document.createElement("div"); h.className = "sp-g"; h.textContent = gr.label; list.appendChild(h); }
       its.forEach(it => {
         const b = document.createElement("button");
-        b.type = "button"; b.className = "menu-item";
+        b.type = "button"; b.className = "menu-item" + (it.dim ? " sp-dim" : "");
         b.innerHTML = `<span class="mi-ic"></span><span class="mi-tx"></span>${it.x ? '<span class="sp-x"></span>' : ""}`;
         b.querySelector(".mi-ic").textContent = it.e || "";
         b.querySelector(".mi-tx").textContent = it.n;
@@ -2671,6 +2671,43 @@ function openSubPicker(anchor, c, after){
   showPanel(anchor, el);
   // en el celular no abrimos el teclado de una
   if(!matchMedia("(pointer: coarse)").matches) q.focus({preventScroll: true});
+}
+/* agregar categoría: crear propia, mis categorías o el catálogo entero, con buscador */
+function openCatPicker(anchor){
+  const inRev = new Set(state.scores.map(c => normQ(c.n)));
+  const tag = n => inRev.has(normQ(n)) ? t("cp_in") : "";
+  const groups = [{items: [{e: "✏️", n: t("addcat_create"), act: () => openCatDialog({mode: "new"})}]}];
+  const mine = loadMyCats();
+  if(mine.length) groups.push({label: t("g_mine"), items: [
+    ...mine.map(x => ({e: x.e, n: x.name, x: tag(x.name) || (x.mode === "info" ? "INFO" : ""), dim: inRev.has(normQ(x.name)), act: () => addCatFromLib(x)})),
+    {e: "⚙", n: t("addcat_manage"), act: () => openCatDialog({mode: "new"})}]});
+  CAT_GROUPS.forEach(g => {
+    const items = MENU_CATS.filter(m => m.g === g);
+    if(items.length) groups.push({label: t(g), items: items.map(m => ({e: m.e, n: t(m.k), k: t("catdesc_" + m.k.replace(/^cat_/, "")),
+      x: tag(t(m.k)) || (m.mode === "info" ? "INFO" : ""), dim: inRev.has(normQ(t(m.k))),
+      act: () => addCatByValue(`${m.e}|${m.k}|${m.mode}`)}))});
+  });
+  openPicker(anchor, t("addcat_btn"), groups);
+}
+function openSubPicker(anchor, c, after){
+  const norm = normQ;
+  const have = new Set(c.subs.map(x => norm(x.label)));
+  const groups = [];
+  groups.push({items: [{e: "✏️", n: t("sp_blank"), act: () => { addSub(c, {label: t("sub_part").replace("{n}", c.subs.length + 1)}); after(true); }}]});
+  const here = state.scores.filter(o => o !== c && o.mode !== "info" && !(o.subs && o.subs.length) && !have.has(norm(o.n)));
+  if(here.length) groups.push({label: t("sp_here"), items: here.map(o => ({e: o.e, n: o.n, x: fmt(o.v), act: () => {
+    state.scores.splice(state.scores.indexOf(o), 1);
+    addSub(c, {label: o.n, emoji: o.e, v: o.v});
+    markCustom(); toast(t("sp_moved").replace("{x}", o.n).replace("{y}", c.n), "ok"); after(false);
+  }}))});
+  const fromCat = (e, n) => ({e, n, act: () => { addSub(c, {label: n, emoji: e}); after(false); }});
+  const mine = loadMyCats().filter(x => x.mode !== "info" && !have.has(norm(x.name)));
+  if(mine.length) groups.push({label: t("g_mine"), items: mine.map(x => fromCat(x.e, x.name))});
+  CAT_GROUPS.filter(g => g !== "g_info").forEach(g => {
+    const items = MENU_CATS.filter(m => m.g === g && m.mode !== "info" && !have.has(norm(t(m.k))) && norm(t(m.k)) !== norm(c.n));
+    if(items.length) groups.push({label: t(g), items: items.map(m => fromCat(m.e, t(m.k)))});
+  });
+  openPicker(anchor, t("sp_title").replace("{x}", c.n), groups);
 }
 function addSub(c, o){
   c.subs.push(newSub({v: c.v, ...o}));
@@ -3399,6 +3436,10 @@ $("#f_overrideVal").addEventListener("input", () => { state.overrideVal = $("#f_
 $("#addCatSel").addEventListener("change", () => {
   const v = $("#addCatSel").value;
   $("#addCatSel").value = "";
+  addCatByValue(v);
+});
+$("#btnAddCat").addEventListener("click", () => openCatPicker($("#btnAddCat")));
+function addCatByValue(v){
   if(!v) return;
   if(v === "__create__" || v === "__manage__"){ openCatDialog({mode: "new"}); return; }
   if(v.startsWith("my|")){
@@ -3409,7 +3450,11 @@ $("#addCatSel").addEventListener("change", () => {
   const [e, key, mode] = v.split("|");
   state.scores.push(newCat({e, n: t(key), v:7, mode: mode === "info" ? "info" : "score"}));
   markCustom(); renderScores(); update();
-});
+  // que se vea la que acabás de agregar
+  const rows = $("#scoreRows").querySelectorAll(":scope > .sgroup");
+  const last = rows[rows.length - 1];
+  if(last){ last.scrollIntoView({block: "nearest", behavior: "smooth"}); last.classList.add("flash"); setTimeout(() => last.classList.remove("flash"), 1200); }
+}
 $("#btnResetCat").addEventListener("click", () => {
   state.scores = DEFAULT_SCORES();
   state.preset = "balanced";
@@ -3512,6 +3557,12 @@ function copyBB(){
            over > 0 ? "warn" : "ok", $("#btnCopy"));
 }
 $("#btnCopy").addEventListener("click", copyBB);
+/* página «Mis reseñas de Steam»: ahí se pega el BBCode en «Mi borrador» y se compara con otra reseña */
+const REVIEWS_PAGE = "https://claude.ai/artifact/N4LZm9BYHnTSG6NgUKHaxr#comparar";
+$("#btnCompare").addEventListener("click", () => {
+  copyText($("#bbOut").value, t("t_cmp_copied"), "ok", $("#btnCompare"));
+  window.open(REVIEWS_PAGE, "_blank", "noopener");
+});
 $("#btnCopyPlain").addEventListener("click", () => copyText(bbToPlain($("#bbOut").value), t("t_copied_plain"), "ok", $("#btnCopyPlain")));
 
 /* ---------- guardar / historial ---------- */
