@@ -466,6 +466,31 @@ body.sorting{user-select:none; -webkit-user-select:none; cursor:grabbing}
 .mi-ic{width:16px; display:grid; place-items:center; color:var(--tx-2)}
 .mi-ic .ic{width:15px; height:15px}
 .menu-sep{height:1px; background:var(--line); margin:5px 4px}
+/* paneles flotantes: peso y agregar subcategoría */
+.panel{padding:10px}
+.pn-t{font-family:var(--font-d); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--acc); font-weight:700;
+  margin:0 2px 8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.wpanel{width:260px}
+.wp-row{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px}
+.wp-btn{width:38px; height:34px; border-radius:9px; border:1px solid var(--line-2); background:rgba(255,255,255,.05); color:var(--tx);
+  font-size:20px; font-weight:700; cursor:pointer; line-height:1; transition:.15s}
+.wp-btn:hover{border-color:var(--acc); color:#fff}
+.wp-val{flex:1; text-align:center; font-family:var(--font-d); font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--tx)}
+.wp-val.hi{color:var(--good)} .wp-val.lo{color:var(--warn)} .wp-val.zero{color:var(--tx-3); text-decoration:line-through}
+.wp-r{width:100%; margin:2px 0 10px}
+.wp-quick{display:grid; grid-template-columns:repeat(4, 1fr); gap:5px}
+.wp-quick button{font-family:var(--font-d); font-weight:700; font-size:12px; padding:5px 0; border-radius:7px; cursor:pointer;
+  background:transparent; border:1px solid var(--line-2); color:var(--tx-2); transition:.15s}
+.wp-quick button:hover{color:#fff; border-color:rgb(var(--acc-rgb) / .6)}
+.wp-quick button.on{background:rgb(var(--acc-rgb) / .18); border-color:var(--acc); color:#fff}
+.wp-hint{font-size:11px; color:var(--tx-3); margin:8px 2px 0}
+.spanel{width:290px}
+.sp-q{width:100%; margin-bottom:6px}
+.sp-list{max-height:min(340px, 55vh); overflow-y:auto; overscroll-behavior:contain}
+.sp-g{font-family:var(--font-d); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--tx-3); font-weight:700; margin:8px 6px 3px}
+.sp-list .mi-ic{font-size:15px; color:inherit}
+.sp-x{margin-left:auto; font-family:var(--font-d); font-weight:700; font-size:12px; color:var(--tx-2)}
+.sp-none{font-size:12.5px; color:var(--tx-3); padding:10px 8px}
 
 /* ---------------- lo mejor / lo peor, textos ---------------- */
 .duo{display:grid; grid-template-columns:1fr 1fr; gap:14px}
@@ -692,9 +717,9 @@ dialog::backdrop{background:rgb(var(--bg-rgb) / .72); backdrop-filter:blur(4px)}
   .sgroup{border-bottom:1px solid var(--line); border-radius:0}
   .sgroup.has-subs{border-radius:10px; border-bottom:none}
   .subs{margin-left:14px}
-  .subrow{display:grid; grid-template-columns:14px 32px minmax(0,1fr) 42px 28px; grid-template-areas:"g e n v x" "r r r w w"; column-gap:6px; row-gap:5px; padding:6px 4px}
+  .subrow{display:grid; grid-template-columns:14px 32px minmax(0,1fr) 42px 28px; grid-template-areas:"g e n v x" "r r r w u"; column-gap:6px; row-gap:5px; padding:6px 4px}
   .subrow .grip{grid-area:g} .subrow .sub-e{grid-area:e} .subrow .sub-n{grid-area:n; min-width:0}
-  .subrow .sub-v{grid-area:v} .subrow .sub-x{grid-area:x} .subrow .sub-r{grid-area:r; min-width:0} .subrow .s-w{grid-area:w}
+  .subrow .sub-v{grid-area:v} .subrow .sub-x{grid-area:x} .subrow .sub-r{grid-area:r; min-width:0} .subrow .s-w{grid-area:w} .subrow .sub-up{grid-area:u}
   .preset-row select{max-width:100%}
   .sm-select{margin-left:0}
   .lbl-row{flex-direction:column; align-items:stretch; gap:3px}
@@ -1163,7 +1188,11 @@ const I18N = {
     b_copy_plain:"Sin formato", t_copied_plain:"Texto plano copiado (sin BBCode).",
     b_dup:"Usar de base", t_dup:"Reseña nueva con la misma estructura, lista para completar.",
     tog_spoiler:"spoiler", spoiler_title:"Ocultar esta sección como spoiler en Steam",
-    w_title:"Peso en el promedio. Tocá para cambiar: ×1 → ×1.5 → ×2 → ×3 → ×0.5 → ×0 (se muestra pero no cuenta)",
+    w_title:"Peso en el promedio (de ×0 a ×10, de 0,25 en 0,25). Tocá para cambiarlo. ×0 = se muestra pero no cuenta",
+    wp_title:"Peso de «{x}»", wp_zero:"×0: se muestra pero no cuenta en el promedio.", wp_less:"Bajar 0,25", wp_more:"Subir 0,25",
+    sp_title:"Agregar a «{x}»", sp_search:"Buscar categoría…", sp_blank:"Parte en blanco", sp_here:"De esta reseña (se mete adentro, con su nota)",
+    sp_none:"No hay nada con ese nombre", sp_moved:"«{x}» ahora es parte de «{y}».",
+    sub_promote:"Sacarla como categoría aparte", sub_promoted:"«{x}» ahora es una categoría aparte.",
     catdesc_gameplay:"Cómo se siente jugar en general: el loop, las mecánicas, la diversión minuto a minuto. Es la nota global de la experiencia.",
     catdesc_graphics:"Lo técnico: resolución, texturas, iluminación, pulido visual. Qué tan lindo se ve en términos de potencia.",
     catdesc_art:"El estilo y la visión estética, más allá de la potencia gráfica. Balatro: gráficos 6, dirección de arte 10.",
@@ -1423,7 +1452,11 @@ const I18N = {
     b_copy_plain:"Plain text", t_copied_plain:"Plain text copied (no BBCode).",
     b_dup:"Use as base", t_dup:"New review with the same structure, ready to fill in.",
     tog_spoiler:"spoiler", spoiler_title:"Hide this section as a spoiler on Steam",
-    w_title:"Weight in the average. Tap to change: ×1 → ×1.5 → ×2 → ×3 → ×0.5 → ×0 (shown but not counted)",
+    w_title:"Weight in the average (×0 to ×10, in 0.25 steps). Tap to change it. ×0 = shown but not counted",
+    wp_title:"Weight of «{x}»", wp_zero:"×0: shown but not counted in the average.", wp_less:"Down 0.25", wp_more:"Up 0.25",
+    sp_title:"Add to «{x}»", sp_search:"Search category…", sp_blank:"Blank part", sp_here:"From this review (moves inside, keeps its score)",
+    sp_none:"Nothing with that name", sp_moved:"«{x}» is now part of «{y}».",
+    sub_promote:"Move it out as its own category", sub_promoted:"«{x}» is now its own category.",
     catdesc_gameplay:"How it feels to play overall: the loop, the mechanics, the minute-to-minute fun. The global score of the experience.",
     catdesc_graphics:"The technical side: resolution, textures, lighting, visual polish. How good it looks in raw power.",
     catdesc_art:"The style and aesthetic vision, beyond graphical power. Balatro: graphics 6, art direction 10.",
@@ -1688,7 +1721,10 @@ const PRESETS = [
    no tienen un parecido real, así que esas reseñas quedan en Personalizado (sus categorías no se tocan). */
 const PRESET_MOVED = {deckbuilder:"roguelike"};
 const PRESET_IDS = PRESETS.map(p => p.id);
-const WEIGHT_STEPS = [1, 1.5, 2, 3, 0.5, 0];
+/* pesos: de ×0 a ×10, de 0,25 en 0,25 (×0 = se muestra pero no cuenta) */
+const W_MAX = 10, W_STEP = 0.25;
+const WEIGHT_QUICK = [0, 0.5, 1, 1.5, 2, 3, 4, 6];
+const snapW = w => Math.max(0, Math.min(W_MAX, Math.round((+w || 0) / W_STEP) * W_STEP));
 
 /* secciones de texto libre sugeridas */
 const MENU_SECS = [
@@ -2291,8 +2327,8 @@ function closeMenu(){
   openMenu.el.remove();
   document.removeEventListener("pointerdown", openMenu.onDown, true);
   document.removeEventListener("keydown", openMenu.onKey, true);
-  window.removeEventListener("scroll", closeMenu, true);
-  window.removeEventListener("resize", closeMenu);
+  window.removeEventListener("scroll", openMenu.onScroll, true);
+  window.removeEventListener("resize", openMenu.onResize);
   if(openMenu.anchor) openMenu.anchor.setAttribute("aria-expanded", "false");
   openMenu = null;
 }
@@ -2303,7 +2339,6 @@ function showMenu(anchor, items){
   if(reopen) return;
   const el = document.createElement("div");
   el.className = "menu";
-  el.setAttribute("role", "menu");
   items.forEach(it => {
     if(it === "sep"){ const s = document.createElement("div"); s.className = "menu-sep"; el.appendChild(s); return; }
     const b = document.createElement("button");
@@ -2316,6 +2351,12 @@ function showMenu(anchor, items){
     b.addEventListener("click", () => { closeMenu(); it.act(); });
     el.appendChild(b);
   });
+  showPanel(anchor, el, true);
+}
+/* muestra un menú o panel flotante pegado a un botón (uno solo abierto a la vez) */
+function showPanel(anchor, el, isMenu){
+  if(!isMenu){ const reopen = openMenu && openMenu.anchor === anchor; closeMenu(); if(reopen) return; }
+  el.setAttribute("role", isMenu ? "menu" : "dialog");
   document.body.appendChild(el);
   const r = anchor.getBoundingClientRect(), mw = el.offsetWidth, mh = el.offsetHeight;
   let left = Math.min(window.innerWidth - mw - 8, Math.max(8, r.right - mw));
@@ -2328,16 +2369,22 @@ function showMenu(anchor, items){
     const btns = [...el.querySelectorAll(".menu-item:not(:disabled)")];
     const i = btns.indexOf(document.activeElement);
     if(ev.key === "Escape"){ ev.preventDefault(); closeMenu(); anchor.focus(); }
+    else if(!isMenu && document.activeElement && document.activeElement.matches("input")) return;
     else if(ev.key === "ArrowDown"){ ev.preventDefault(); (btns[i + 1] || btns[0]).focus(); }
     else if(ev.key === "ArrowUp"){ ev.preventDefault(); (btns[i - 1] || btns[btns.length - 1]).focus(); }
   };
-  openMenu = {el, anchor, onDown, onKey};
+  // scrollear adentro del panel no lo cierra; en el celular el teclado cambia el alto, así que ahí tampoco
+  const onScroll = ev => { if(!el.contains(ev.target) && !(!isMenu && el.contains(document.activeElement))) closeMenu(); };
+  const onResize = () => { if(isMenu) closeMenu(); };
+  openMenu = {el, anchor, onDown, onKey, onScroll, onResize};
   document.addEventListener("pointerdown", onDown, true);
   document.addEventListener("keydown", onKey, true);
-  window.addEventListener("scroll", closeMenu, true);
-  window.addEventListener("resize", closeMenu);
-  const first = el.querySelector(".menu-item:not(:disabled)");
-  if(first) first.focus({preventScroll: true});
+  window.addEventListener("scroll", onScroll, true);
+  window.addEventListener("resize", onResize);
+  if(isMenu){
+    const first = el.querySelector(".menu-item:not(:disabled)");
+    if(first) first.focus({preventScroll: true});
+  }
 }
 
 function update(){
@@ -2456,6 +2503,7 @@ const IC_LOCK = '<svg class="ic" viewBox="0 0 24 24"><rect x="4.5" y="11" width=
 const IC_UNLOCK = '<svg class="ic" viewBox="0 0 24 24"><rect x="4.5" y="11" width="15" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.6-1.8"/></svg>';
 const IC_EYE = '<svg class="ic" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const IC_EYEOFF = '<svg class="ic" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.4 10.4 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6A17.4 17.4 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/></svg>';
+const IC_PROMOTE = '<svg class="ic" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>';
 const IC_PLUS = '<svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
 const IC_TRASH = '<svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>';
 const IC_BOOKMARK = '<svg class="ic" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
@@ -2543,7 +2591,102 @@ function paintWeight(btn, w){
   btn.querySelector(".w-x").textContent = fmtW(w);
   btn.classList.toggle("hi", w > 1); btn.classList.toggle("lo", w > 0 && w < 1); btn.classList.toggle("zero", w === 0);
 }
-const nextWeight = w => WEIGHT_STEPS[(WEIGHT_STEPS.indexOf(w) + 1) % WEIGHT_STEPS.length];
+/* panel para elegir el peso: − / + de a 0,25, slider de ×0 a ×10 y atajos */
+function openWeightPanel(anchor, name, get, set){
+  const el = document.createElement("div");
+  el.className = "menu panel wpanel";
+  el.innerHTML = `<div class="pn-t"></div>
+    <div class="wp-row">
+      <button type="button" class="wp-btn" data-d="-1" title="${t("wp_less")}">−</button>
+      <b class="wp-val"></b>
+      <button type="button" class="wp-btn" data-d="1" title="${t("wp_more")}">+</button>
+    </div>
+    <input type="range" class="wp-r" min="0" max="${W_MAX}" step="${W_STEP}">
+    <div class="wp-quick">${WEIGHT_QUICK.map(q => `<button type="button" data-w="${q}">${fmtW(q)}</button>`).join("")}</div>
+    <div class="wp-hint">${t("wp_zero")}</div>`;
+  el.querySelector(".pn-t").textContent = t("wp_title").replace("{x}", name);
+  const val = el.querySelector(".wp-val"), r = el.querySelector(".wp-r");
+  const paint = () => {
+    const w = get();
+    val.textContent = fmtW(w); r.value = w;
+    val.classList.toggle("hi", w > 1); val.classList.toggle("lo", w > 0 && w < 1); val.classList.toggle("zero", w === 0);
+    el.querySelectorAll(".wp-quick button").forEach(b => b.classList.toggle("on", +b.dataset.w === w));
+  };
+  const put = w => { set(snapW(w)); paint(); };
+  el.querySelectorAll(".wp-btn").forEach(b => b.addEventListener("click", () => put(get() + W_STEP * +b.dataset.d)));
+  el.querySelectorAll(".wp-quick button").forEach(b => b.addEventListener("click", () => put(+b.dataset.w)));
+  r.addEventListener("input", () => put(r.value));
+  paint();
+  showPanel(anchor, el);
+  r.focus({preventScroll: true});
+}
+/* panel para agregar una subcategoría: en blanco, mover una categoría de la reseña o elegir del catálogo */
+function openSubPicker(anchor, c, after){
+  const el = document.createElement("div");
+  el.className = "menu panel spanel";
+  el.innerHTML = `<div class="pn-t"></div><input class="sp-q" type="search" placeholder="${t("sp_search")}" autocomplete="off"><div class="sp-list"></div>`;
+  el.querySelector(".pn-t").textContent = t("sp_title").replace("{x}", c.n);
+  const list = el.querySelector(".sp-list"), q = el.querySelector(".sp-q");
+  const norm = x => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+  const have = new Set(c.subs.map(x => norm(x.label)));
+  const groups = [];
+  groups.push({items: [{e: "✏️", n: t("sp_blank"), act: () => { addSub(c, {label: t("sub_part").replace("{n}", c.subs.length + 1)}); after(true); }}]});
+  const here = state.scores.filter(o => o !== c && o.mode !== "info" && !(o.subs && o.subs.length) && !have.has(norm(o.n)));
+  if(here.length) groups.push({label: t("sp_here"), items: here.map(o => ({e: o.e, n: o.n, x: fmt(o.v), act: () => {
+    state.scores.splice(state.scores.indexOf(o), 1);
+    addSub(c, {label: o.n, emoji: o.e, v: o.v});
+    markCustom(); toast(t("sp_moved").replace("{x}", o.n).replace("{y}", c.n), "ok"); after(false);
+  }}))});
+  const fromCat = (e, n) => ({e, n, act: () => { addSub(c, {label: n, emoji: e}); after(false); }});
+  const mine = loadMyCats().filter(x => x.mode !== "info" && !have.has(norm(x.name)));
+  if(mine.length) groups.push({label: t("g_mine"), items: mine.map(x => fromCat(x.e, x.name))});
+  CAT_GROUPS.filter(g => g !== "g_info").forEach(g => {
+    const items = MENU_CATS.filter(m => m.g === g && m.mode !== "info" && !have.has(norm(t(m.k))) && norm(t(m.k)) !== norm(c.n));
+    if(items.length) groups.push({label: t(g), items: items.map(m => fromCat(m.e, t(m.k)))});
+  });
+  const paint = () => {
+    const f = norm(q.value);
+    list.innerHTML = "";
+    let any = false;
+    groups.forEach(gr => {
+      const its = gr.items.filter(it => !f || norm(it.n).includes(f));
+      if(!its.length) return;
+      if(gr.label){ const h = document.createElement("div"); h.className = "sp-g"; h.textContent = gr.label; list.appendChild(h); }
+      its.forEach(it => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "menu-item";
+        b.innerHTML = `<span class="mi-ic"></span><span class="mi-tx"></span>${it.x ? '<span class="sp-x"></span>' : ""}`;
+        b.querySelector(".mi-ic").textContent = it.e || "";
+        b.querySelector(".mi-tx").textContent = it.n;
+        if(it.x) b.querySelector(".sp-x").textContent = it.x;
+        b.addEventListener("click", () => { closeMenu(); it.act(); });
+        list.appendChild(b); any = true;
+      });
+    });
+    if(!any){ const d = document.createElement("div"); d.className = "sp-none"; d.textContent = t("sp_none"); list.appendChild(d); }
+  };
+  q.addEventListener("input", paint);
+  q.addEventListener("keydown", ev => { if(ev.key === "Enter"){ const b = list.querySelector(".menu-item"); if(b){ ev.preventDefault(); b.click(); } } });
+  paint();
+  showPanel(anchor, el);
+  // en el celular no abrimos el teclado de una
+  if(!matchMedia("(pointer: coarse)").matches) q.focus({preventScroll: true});
+}
+function addSub(c, o){
+  c.subs.push(newSub({v: c.v, ...o}));
+  c.open = true;
+  syncParent(c);
+}
+/* una subcategoría pasa a ser una categoría aparte, justo debajo de su padre */
+function promoteSub(c, j){
+  const x = c.subs[j]; if(!x) return;
+  c.subs.splice(j, 1);
+  if(!c.subs.length) c.lock = false; else syncParent(c);
+  const name = x.label || t("sub_part").replace("{n}", j + 1);
+  state.scores.splice(state.scores.indexOf(c) + 1, 0, newCat({e: x.emoji || "⭐", n: name, v: x.v}));
+  markCustom();
+  toast(t("sub_promoted").replace("{x}", name), "ok");
+}
 /* ayuda ⓘ: la propia de la categoría (si la escribiste) o la del diccionario si es una conocida */
 function catHelp(c, revCat){
   if(c.help && c.help.trim()) return c.help.trim();
@@ -2648,7 +2791,7 @@ function renderScores(){
       update();
     });
     paintWeight(wb, c.w);
-    wb.addEventListener("click", () => { c.w = nextWeight(c.w); paintWeight(wb, c.w); markCustom(); update(); });
+    wb.addEventListener("click", () => openWeightPanel(wb, c.n, () => wOf(c), w => { c.w = w; paintWeight(wb, c.w); markCustom(); update(); }));
 
     if(hasSubs){
       const sb = document.createElement("div");
@@ -2665,6 +2808,7 @@ function renderScores(){
           <input class="sub-r" type="range" min="0" max="10" step="0.25">
           <span class="sub-v"></span>
           <button class="s-w" type="button"><span class="w-x"></span><span class="w-p"></span></button>
+          <button class="s-x sub-up" type="button" title="${t("sub_promote")}">${IC_PROMOTE}</button>
           <button class="s-x sub-x" type="button" title="${t("sub_del")}">${IC_X}</button>`;
         const se = sr.querySelector(".sub-e"), sn = sr.querySelector(".sub-n"), srr = sr.querySelector(".sub-r"),
               sv = sr.querySelector(".sub-v"), sw = sr.querySelector(".s-w");
@@ -2678,10 +2822,11 @@ function renderScores(){
           x.v = parseFloat(srr.value); paintSub();
           syncParent(c); paintParent(); update();
         });
-        sw.addEventListener("click", () => {
-          x.w = nextWeight(x.w); paintWeight(sw, x.w);
+        sw.addEventListener("click", () => openWeightPanel(sw, subLabel(x, j), () => wOf(x), w => {
+          x.w = w; paintWeight(sw, x.w);
           syncParent(c); paintParent(); update();
-        });
+        }));
+        sr.querySelector(".sub-up").addEventListener("click", () => { promoteSub(c, j); rerender(); });
         sr.querySelector(".sub-x").addEventListener("click", () => {
           c.subs.splice(j, 1);
           if(!c.subs.length) c.lock = false; else syncParent(c);
@@ -2713,15 +2858,15 @@ function renderScores(){
         eyeB.setAttribute("aria-pressed", String(!c.subsHidden));
       };
       paintEye();
-      foot.querySelector(".sub-add").addEventListener("click", () => {
-        c.subs.push(newSub({label: t("sub_part").replace("{n}", c.subs.length + 1), v: c.v}));
-        c.open = true;
-        syncParent(c); rerender();
-        const g = box.querySelectorAll(":scope > .sgroup")[i];
+      const addB = foot.querySelector(".sub-add");
+      addB.addEventListener("click", () => openSubPicker(addB, c, focusName => {
+        rerender();
+        if(!focusName) return;
+        const g = box.querySelectorAll(":scope > .sgroup")[state.scores.indexOf(c)];
         const names = g ? g.querySelectorAll(".sub-n") : [];
         const last = names[names.length - 1];
         if(last){ last.focus(); last.select(); }
-      });
+      }));
       lockB.addEventListener("click", () => {
         c.lock = !c.lock;
         if(!c.lock) syncParent(c);
@@ -2744,9 +2889,9 @@ function catMenuItems(c, i){
   const isInfo = c.mode === "info", hasSubs = !isInfo && c.subs.length > 0;
   if(!isInfo){
     if(!hasSubs) items.push({label: splitLabel(c), icon: IC_SPLIT, act: () => { splitCat(c); rerender(); }});
-    items.push({label: t("sub_add"), icon: IC_PLUS, act: () => {
-      c.subs.push(newSub({label: t("sub_part").replace("{n}", c.subs.length + 1), v: c.v}));
-      c.open = true; syncParent(c); rerender();
+    items.push({label: t("sub_add") + "…", icon: IC_PLUS, act: () => {
+      const g = $("#scoreRows").querySelectorAll(":scope > .sgroup")[i];
+      openSubPicker((g && g.querySelector(".s-more")) || $("#scoreRows"), c, () => rerender());
     }});
     const key = catKeyOf(c), mine = loadSubTpls()[key];
     if(hasSubs) items.push({label: t("sub_tpl_save"), icon: IC_BOOKMARK, act: () => {

@@ -1,5 +1,18 @@
 # CHANGELOG — Generador de Reseñas
 
+## Diciembre 2026 — subcategorías desde el catálogo y pesos finos
+
+- **Agregar subcategoría** (botón «+ Subcategoría» o menú ⋯) abre un buscador en vez de crear una «Parte N» vacía:
+  - **Parte en blanco**, como antes.
+  - **De esta reseña**: mete adentro una categoría que ya está en la reseña (ej. Exploración dentro de Gameplay).
+    Se saca de la lista principal y entra como subcategoría con su emoji, su nombre y su nota.
+  - **Mis categorías** y todo el **catálogo** por grupos (sin las de tipo dato). No muestra las que ya son parte.
+- **Sacar como categoría aparte** (botón ↰ en cada subcategoría): la vuelve categoría principal, justo debajo de su padre, con su nota.
+- **Pesos de 0,25 en 0,25, de ×0 a ×10** (antes: ×0, ×.5, ×1, ×1.5, ×2, ×3 en ciclo). Al tocar el peso se abre un panel con
+  − / +, un slider y atajos (×0, ×.5, ×1, ×1.5, ×2, ×3, ×4, ×6). Vale igual para categorías y subcategorías.
+  Las reseñas, sets y plantillas guardados siguen andando igual (ya aceptaban cualquier peso de 0 a 10).
+- Los menús flotantes ya no se cierran al scrollear adentro de ellos.
+
 ## Actualización grande (octubre 2026)
 
 Trabajo hecho de forma autónoma, en etapas, con un commit por etapa en un repo git **local**
