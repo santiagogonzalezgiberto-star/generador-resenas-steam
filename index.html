@@ -591,6 +591,13 @@ body.sorting{user-select:none; -webkit-user-select:none; cursor:grabbing}
 .sc-body blockquote{border:1px solid #4b6178; border-left-width:3px; margin:6px 0; padding:6px 10px; background:rgba(0,0,0,.18); color:#8f9eab}
 .bsp{background:#000; color:#000; padding:0 3px; cursor:pointer; transition:color .2s}
 .bsp:hover{color:#c6d4df; background:#111}
+/* botón flotante para tapar como spoiler el texto seleccionado */
+#spChip{position:fixed; z-index:9999; display:none; align-items:center; gap:6px; padding:6px 11px; border:1px solid var(--line-2);
+  border-radius:999px; background:#000; color:#c6d4df; font:600 12.5px var(--font-b); cursor:pointer; box-shadow:0 6px 20px rgba(0,0,0,.5);
+  transition:transform .15s var(--spring)}
+#spChip.show{display:inline-flex}
+#spChip:hover{transform:translateY(-1px); border-color:var(--acc)}
+#spChip kbd{font:11px var(--font-m); color:var(--tx-3)}
 .sc-body a{color:#ebebeb; text-decoration:none; border-bottom:1px dotted #8091a2}
 .sc-body table.bbt{border-collapse:collapse; margin:6px 0 8px; font-size:12px}
 .sc-body .bbt th,.sc-body .bbt td{border:1px solid #4b5b6b; padding:4px 8px; text-align:left; vertical-align:top}
@@ -1196,6 +1203,7 @@ const I18N = {
     b_copy_plain:"Sin formato", t_copied_plain:"Texto plano copiado (sin BBCode).",
     b_dup:"Usar de base", t_dup:"Reseña nueva con la misma estructura, lista para completar.",
     tog_spoiler:"spoiler", spoiler_title:"Ocultar esta sección como spoiler en Steam",
+    sp_wrap:"🙈 Tapar como spoiler", sp_unwrap:"👁 Sacar spoiler", sp_chip_title:"Envuelve lo seleccionado en [spoiler]…[/spoiler] (Ctrl+Shift+S)",
     w_title:"Peso en el promedio (de ×0 a ×10, de 0,25 en 0,25). Tocá para cambiarlo. ×0 = se muestra pero no cuenta",
     wp_title:"Peso de «{x}»", wp_zero:"×0: se muestra pero no cuenta en el promedio.", wp_less:"Bajar 0,25", wp_more:"Subir 0,25",
     sp_title:"Agregar a «{x}»", sp_search:"Buscar categoría…", sp_blank:"Parte en blanco", sp_here:"De esta reseña (se mete adentro, con su nota)",
@@ -1463,6 +1471,7 @@ const I18N = {
     b_copy_plain:"Plain text", t_copied_plain:"Plain text copied (no BBCode).",
     b_dup:"Use as base", t_dup:"New review with the same structure, ready to fill in.",
     tog_spoiler:"spoiler", spoiler_title:"Hide this section as a spoiler on Steam",
+    sp_wrap:"🙈 Hide as spoiler", sp_unwrap:"👁 Remove spoiler", sp_chip_title:"Wraps the selection in [spoiler]…[/spoiler] (Ctrl+Shift+S)",
     w_title:"Weight in the average (×0 to ×10, in 0.25 steps). Tap to change it. ×0 = shown but not counted",
     wp_title:"Weight of «{x}»", wp_zero:"×0: shown but not counted in the average.", wp_less:"Down 0.25", wp_more:"Up 0.25",
     sp_title:"Add to «{x}»", sp_search:"Search category…", sp_blank:"Blank part", sp_here:"From this review (moves inside, keeps its score)",
@@ -3752,6 +3761,76 @@ $("#hdrScore").addEventListener("click", () => $("#hero").scrollIntoView({behavi
 initCatDialog();
 initSetsDialog();
 renderAll();
+
+/* ---------- Spoiler en texto seleccionado ----------
+   En cualquier campo de texto: seleccionás un pedazo y aparece «🙈 Tapar como spoiler» (o Ctrl+Shift+S).
+   Lo envuelve en [spoiler]…[/spoiler]; si lo seleccionado ya es un spoiler, lo destapa. */
+(function(){
+  const chip = document.createElement("button");
+  chip.id = "spChip"; chip.type = "button";
+  document.body.appendChild(chip);
+  let target = null;
+  const OPEN = "[spoiler]", CLOSE = "[/spoiler]";
+  const editable = el => el && !el.readOnly && !el.disabled &&
+    (el.tagName === "TEXTAREA" || (el.tagName === "INPUT" && /^(text|search|)$/i.test(el.type || "")));
+  function hide(){ chip.classList.remove("show"); target = null; }
+  /* devuelve el rango a destapar si la selección ya está envuelta (o es el spoiler completo) */
+  function wrapped(el){
+    const v = el.value, a = el.selectionStart, b = el.selectionEnd;
+    if(v.slice(a, b).startsWith(OPEN) && v.slice(a, b).endsWith(CLOSE)) return {a, b, inner: v.slice(a + OPEN.length, b - CLOSE.length)};
+    if(v.slice(a - OPEN.length, a) === OPEN && v.slice(b, b + CLOSE.length) === CLOSE) return {a: a - OPEN.length, b: b + CLOSE.length, inner: v.slice(a, b)};
+    return null;
+  }
+  function show(el){
+    if(!editable(el) || el.selectionStart === el.selectionEnd || !el.value.slice(el.selectionStart, el.selectionEnd).trim()){ hide(); return; }
+    target = el;
+    chip.innerHTML = `${wrapped(el) ? t("sp_unwrap") : t("sp_wrap")} <kbd>Ctrl+Shift+S</kbd>`;
+    chip.title = t("sp_chip_title");
+    chip.classList.add("show");
+    const r = el.getBoundingClientRect(), w = chip.offsetWidth, h = chip.offsetHeight;
+    let x = Math.min(Math.max(8, r.right - w), innerWidth - w - 8);
+    let y = r.top - h - 6; if(y < 8) y = r.bottom + 6;
+    chip.style.left = x + "px"; chip.style.top = y + "px";
+  }
+  function apply(el){
+    if(!editable(el) || el.selectionStart === el.selectionEnd) return false;
+    const v = el.value, w = wrapped(el);
+    let a = el.selectionStart, b = el.selectionEnd, rep, selA, selB;
+    if(w){ a = w.a; b = w.b; rep = w.inner; selA = a; selB = a + rep.length; }
+    else{
+      /* no tapar los espacios de los bordes: «[spoiler]texto[/spoiler] » queda mejor */
+      while(a < b && /\s/.test(v[a])) a++;
+      while(b > a && /\s/.test(v[b - 1])) b--;
+      if(a === b) return false;
+      rep = OPEN + v.slice(a, b) + CLOSE; selA = a; selB = a + rep.length;
+    }
+    el.focus();
+    el.setSelectionRange(a, b);
+    /* execCommand mantiene el Ctrl+Z del navegador; si no anda, se reemplaza a mano */
+    let ok = false; try{ ok = document.execCommand("insertText", false, rep); }catch(_){}
+    if(!ok || el.value.slice(a, a + rep.length) !== rep){
+      el.value = v.slice(0, a) + rep + v.slice(b);
+      el.dispatchEvent(new Event("input", {bubbles: true}));
+    }
+    el.setSelectionRange(selA, selB);
+    show(el);
+    return true;
+  }
+  chip.addEventListener("mousedown", ev => ev.preventDefault()); /* no robar el foco ni perder la selección */
+  chip.addEventListener("click", () => { if(target) apply(target); });
+  const check = () => setTimeout(() => show(document.activeElement), 0);
+  document.addEventListener("mouseup", check);
+  document.addEventListener("keyup", ev => { if(ev.shiftKey || ev.key.startsWith("Arrow") || ev.key === "a" || ev.key === "Shift") check(); });
+  document.addEventListener("selectionchange", () => { if(target && document.activeElement === target) check(); });
+  document.addEventListener("focusout", () => setTimeout(() => { if(document.activeElement !== target) hide(); }, 0));
+  document.addEventListener("scroll", () => { if(target) show(target); }, true);
+  addEventListener("resize", hide);
+  document.addEventListener("keydown", ev => {
+    if((ev.ctrlKey || ev.metaKey) && ev.shiftKey && (ev.key === "S" || ev.key === "s") && editable(document.activeElement)){
+      if(apply(document.activeElement)) ev.preventDefault();
+    }
+  });
+})();
 </script>
 </body>
 </html>

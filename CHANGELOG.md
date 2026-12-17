@@ -1,5 +1,13 @@
 # CHANGELOG — Generador de Reseñas
 
+## Diciembre 2026 — tapar texto como spoiler
+
+- En cualquier campo de texto (opinión, secciones, pros/contras, consejo, etc.) seleccionás un pedazo y aparece
+  **🙈 Tapar como spoiler**: lo envuelve en `[spoiler]…[/spoiler]`, que Steam muestra tachado en negro.
+  También con **Ctrl+Shift+S**. Si lo seleccionado ya es un spoiler, el mismo botón lo destapa. Ctrl+Z lo deshace.
+- La vista previa ya mostraba los spoilers en negro (se ven al pasar el mouse). El botón «spoiler» de cada sección sigue
+  tapando la sección entera.
+
 ## Diciembre 2026 — buscador de categorías, Acción y sigilo, 007 y comparar
 
 - **Añadir categoría** ahora es un botón con buscador (busca por nombre y por la ayuda ⓘ, así «bugs» encuentra Estabilidad).
