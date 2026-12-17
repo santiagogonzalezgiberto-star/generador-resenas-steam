@@ -22,6 +22,7 @@ Una app web local, en un solo archivo HTML, para escribir reseñas de Steam con 
 - **No aplica (N/A)**: un botón por categoría la saca de la reseña y del promedio sin borrarla.
 - **10 estilos** para mostrar los puntajes: barras, bloques, barra fina, cuadrados, diamantes, puntos, estrellas, corazones, porcentaje o sólo números.
 - **Secciones extra** de texto libre (resumen de la historia, para quién es, rendimiento…) que podés reordenar y marcar como **spoiler**.
+- **Tapar texto como spoiler**: seleccioná un pedazo de cualquier campo y tocá «🙈 Tapar como spoiler» (o Ctrl+Shift+S).
 - **Textos personalizables**: renombrá cada sección de la reseña a tu gusto, y agregá una firma.
 - **Opciones de formato** para que luzca en Steam: desglose en **tabla**, nota en palabras («Muy bueno»), recomendación en grande arriba y separadores decorativos.
 - **Copiar sin formato** para pegar la reseña fuera de Steam, y **«Usar de base»** en el historial para reutilizar la estructura de una reseña en otro juego.
