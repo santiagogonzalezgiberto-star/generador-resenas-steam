@@ -1,0 +1,202 @@
+{
+  "app": "generador-resenas-steam",
+  "version": 2,
+  "exportedAt": "2026-12-21T00:00:00.000Z",
+  "reviews": [],
+  "library": {
+    "mycats": [
+      {
+        "id": "mc_hr_atmos",
+        "name": "Atmósfera y terror",
+        "e": "🌫️",
+        "mode": "score",
+        "help": "Lo que hace que sea Hellraiser."
+      }
+    ],
+    "mysets": [
+      {
+        "id": "set_hellraiser",
+        "name": "Hellraiser: Revival",
+        "cats": [
+          {
+            "e": "📖",
+            "n": "Historia",
+            "w": 2,
+            "mode": "score",
+            "help": "Cómo te pegó la historia y los dos finales (humano vs cenobita).",
+            "subs": [
+              {
+                "label": "Inicio (Roy y Colleen)",
+                "emoji": "🌅",
+                "w": 1
+              },
+              {
+                "label": "Desarrollo",
+                "emoji": "📈",
+                "w": 1.25
+              },
+              {
+                "label": "Decisión final y finales",
+                "emoji": "🔀",
+                "w": 1.25
+              }
+            ]
+          },
+          {
+            "e": "👤",
+            "n": "Personajes",
+            "w": 1.75,
+            "mode": "score",
+            "help": "",
+            "subs": [
+              {
+                "label": "El protagonista",
+                "emoji": "🧍",
+                "w": 1
+              },
+              {
+                "label": "La novia",
+                "emoji": "💔",
+                "w": 0.75
+              },
+              {
+                "label": "Pinhead y los cenobitas",
+                "emoji": "⛓️",
+                "w": 1.5
+              },
+              {
+                "label": "Secundarios",
+                "emoji": "👥",
+                "w": 0.75
+              }
+            ]
+          },
+          {
+            "e": "🌫️",
+            "n": "Atmósfera y terror",
+            "w": 2.25,
+            "mode": "score",
+            "help": "Lo que hace que sea Hellraiser: dolor, placer, la caja, el Leviatán.",
+            "subs": [
+              {
+                "label": "Tensión",
+                "emoji": "😰",
+                "w": 1.25
+              },
+              {
+                "label": "Gore y body horror",
+                "emoji": "🩸",
+                "w": 1
+              },
+              {
+                "label": "Fidelidad a Hellraiser",
+                "emoji": "👁️",
+                "w": 1
+              }
+            ]
+          },
+          {
+            "e": "🎮",
+            "n": "Gameplay",
+            "w": 1.75,
+            "mode": "score",
+            "help": "",
+            "subs": [
+              {
+                "label": "Combate",
+                "emoji": "⚔️",
+                "w": 1
+              },
+              {
+                "label": "Exploración",
+                "emoji": "🔦",
+                "w": 1
+              },
+              {
+                "label": "Puzzles y códigos",
+                "emoji": "🔐",
+                "w": 0.75
+              }
+            ]
+          },
+          {
+            "e": "🧟",
+            "n": "Enemigos",
+            "w": 1.25,
+            "mode": "score",
+            "help": "",
+            "subs": [
+              {
+                "label": "Cenobitas y bichos",
+                "emoji": "👹",
+                "w": 1
+              },
+              {
+                "label": "Jefes",
+                "emoji": "🗡️",
+                "w": 1
+              }
+            ]
+          },
+          {
+            "e": "🏚️",
+            "n": "Escenarios",
+            "w": 1.25,
+            "mode": "score",
+            "help": "El cementerio, el hotel, la fábrica, las cloacas, el Laberinto…",
+            "subs": []
+          },
+          {
+            "e": "🖼️",
+            "n": "Gráficos",
+            "w": 1,
+            "mode": "score",
+            "help": "",
+            "subs": []
+          },
+          {
+            "e": "🔊",
+            "n": "Sonido y música",
+            "w": 1.25,
+            "mode": "score",
+            "help": "",
+            "subs": []
+          },
+          {
+            "e": "⚡",
+            "n": "Rendimiento",
+            "w": 1,
+            "mode": "score",
+            "help": "UE5 en la RX 7600: FSR + frame gen, bajones en zonas pesadas.",
+            "subs": []
+          },
+          {
+            "e": "🛠️",
+            "n": "Estabilidad",
+            "w": 0.75,
+            "mode": "score",
+            "help": "",
+            "subs": []
+          },
+          {
+            "e": "🎚️",
+            "n": "Dificultad",
+            "w": 1,
+            "mode": "info",
+            "help": "",
+            "subs": []
+          },
+          {
+            "e": "⏳",
+            "n": "Duración",
+            "w": 1,
+            "mode": "info",
+            "help": "",
+            "subs": []
+          }
+        ]
+      }
+    ],
+    "subtpl": {}
+  }
+}

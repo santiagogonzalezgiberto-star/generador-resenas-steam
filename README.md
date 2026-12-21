@@ -15,7 +15,7 @@ Una app web local, en un solo archivo HTML, para escribir reseñas de Steam con 
 - **Sets por tipo de juego** (decisiones / película interactiva, survival horror, souls-like, roguelike, friendslop y 18 más, ordenados por familias y con juegos de ejemplo): cada uno elige qué categorías entran y cuánto pesa cada una, porque la esencia de un juego no siempre está en los gráficos. El peso de cada categoría también se ajusta a mano, de **×0 a ×10 en pasos de 0,25** (con ×0 se muestra pero no cuenta).
 - **Buscador de categorías**: «Añadir categoría» busca por nombre y por la ayuda de cada una.
 - **Comparar**: el botón ⚖️ copia la reseña y abre tu página de reseñas para ponerla al lado de otra.
-- **Plantillas listas** en `plantillas/` (por ahora 007 First Light): se cargan desde Historial → Importar.
+- **Plantillas listas** en `plantillas/` (007 First Light y Hellraiser: Revival): se cargan desde Historial → Importar.
 - **Categorías propias y Mis sets**: creá tus categorías (nombre, emoji y ayuda) y guardá tu configuración entera como set para reusarla.
 - **4 temas de color** (Steam, Carmesí, Esmeralda y Ámbar), nota final grande y animada, y diseño pensado también para el celular.
 - Casi 80 **categorías** agrupadas por tema, con una ayuda ⓘ que explica qué mide cada una, en dos modos: **nota** (suma al promedio) o **info** (dato con texto libre, no suma). Se reordenan arrastrándolas.
