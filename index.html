@@ -3718,6 +3718,12 @@ $("#fileImport").addEventListener("change", async ev => {
     updateHistBadge();
     renderHist();
     toast(libAdded ? t("t_imported_lib").replace("{n}", added).replace("{m}", libAdded) : t("t_imported").replace("{n}", added), "ok");
+    // una plantilla (un solo set, sin reseñas): se aplica sola, así se ve el cambio al toque
+    const setsIn = lib && Array.isArray(lib.mysets) ? lib.mysets.filter(x => x && x.id) : [];
+    if(setsIn.length === 1 && !reviews.length){
+      const d = $("#dlgHist"); if(d && d.open) d.close();
+      applyMySet(setsIn[0].id);
+    }
   }catch(e){
     toast(t("t_badfile"));
   }

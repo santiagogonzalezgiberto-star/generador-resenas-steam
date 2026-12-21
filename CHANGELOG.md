@@ -1,5 +1,11 @@
 # CHANGELOG — Generador de Reseñas
 
+## Diciembre 2026 — las plantillas se aplican al importarlas
+
+- Al importar una plantilla (un archivo con un solo set y sin reseñas), el set se **aplica solo** y se cierra el Historial,
+  así ves las categorías nuevas al toque. Antes solo quedaba guardado en ★ Mis sets y parecía que no pasaba nada.
+- Nueva plantilla **Hellraiser: Revival** en `plantillas/hellraiser-revival.json`.
+
 ## Diciembre 2026 — tapar texto como spoiler
 
 - En cualquier campo de texto (opinión, secciones, pros/contras, consejo, etc.) seleccionás un pedazo y aparece
